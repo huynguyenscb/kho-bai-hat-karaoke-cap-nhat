@@ -10,6 +10,7 @@
   let songs = [];
   let activeCat = "all"; // 'all' | 'vn' | 'foreign_vn' | 'about'
   let selectedArtist = "";
+  let quickCueMode = false;
   let currentPage = 1;
   let activeViewId = null;
   let pendingImport = null;
@@ -41,6 +42,7 @@
     btnExportFn: $("btnExportFn"),
     btnExportCsv: $("btnExportCsv"),
     btnExportVkara: $("btnExportVkara"),
+    btnQuickCueMode: $("btnQuickCueMode"),
     btnResetDemo: $("btnResetDemo"),
     resultCount: $("resultCount"),
     saveStatus: $("saveStatus"),
@@ -428,13 +430,31 @@
             </td>
             <td class="col-artist">${escapeHtml(song.ca_si)}</td>
             <td class="col-lyrics">
-              <div class="lyrics-preview">${preview}</div>
-              <div class="lyrics-badges">
-                <span class="badge ${has ? "badge-ok" : "badge-warn"}">
-                  ${has ? "Đã có lời" : "Chưa có lời"}
-                </span>
-                ${has ? `<span class="counter">${lines} dòng · ${words} từ</span>` : ""}
-              </div>
+              ${
+                quickCueMode
+                  ? `
+                    <div class="quick-cue-wrap">
+                      <input
+                        type="text"
+                        class="quick-cue-input"
+                        data-quick-cue="${escapeHtml(song.id)}"
+                        value="${escapeHtml(song.loi_bai_hat.replace(/\r?\n/g, " | "))}"
+                        placeholder="Gõ 1-2 câu gợi ý (ngăn cách bằng |) rồi nhấn Enter..."
+                        autocomplete="off"
+                      />
+                    </div>
+                    <div class="quick-cue-hint">Nhấn <strong>Enter</strong> để lưu &amp; nhảy sang bài tiếp theo</div>
+                  `
+                  : `
+                    <div class="lyrics-preview">${preview}</div>
+                    <div class="lyrics-badges">
+                      <span class="badge ${has ? "badge-ok" : "badge-warn"}">
+                        ${has ? "Đã có lời" : "Chưa có lời"}
+                      </span>
+                      ${has ? `<span class="counter">${lines} dòng · ${words} từ</span>` : ""}
+                    </div>
+                  `
+              }
             </td>
             <td class="col-actions">
               <div class="action-group">
@@ -677,6 +697,82 @@
       });
   }
 
+  function parseCuePairs(text) {
+    const clean = text.replace(/^\uFEFF/, "");
+    const rows = [];
+    let row = [];
+    let field = "";
+    let inQuotes = false;
+    for (let i = 0; i < clean.length; i++) {
+      const ch = clean[i];
+      if (inQuotes) {
+        if (ch === '"' && clean[i + 1] === '"') { field += '"'; i++; }
+        else if (ch === '"') inQuotes = false;
+        else field += ch;
+      } else {
+        if (ch === '"') inQuotes = true;
+        else if (ch === ",") { row.push(field); field = ""; }
+        else if (ch === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
+        else if (ch !== "\r") field += ch;
+      }
+    }
+    if (field.length > 0 || row.length > 0) { row.push(field); rows.push(row); }
+    if (rows.length < 2) return null;
+
+    const headers = rows[0].map((h) => normalizeText(h));
+    if (headers.length !== 2) return null;
+    const isCueOnly =
+      (headers[0].includes("ten") || headers[0] === "title" || headers[0] === "id") &&
+      (headers[1].includes("loi") || headers[1].includes("cue") || headers[1].includes("goi y"));
+    if (!isCueOnly) return null;
+
+    return rows
+      .slice(1)
+      .filter((r) => String(r[0] || "").trim() && String(r[1] || "").trim())
+      .map((r) => ({
+        key: String(r[0]).trim(),
+        cues: String(r[1])
+          .split(/\s*\|\s*|\r?\n/)
+          .map((c) => c.trim())
+          .filter(Boolean)
+      }));
+  }
+
+  function applyCuePairsImport(pairs, filename) {
+    const byId = new Map(songs.map((s) => [s.id.toLowerCase(), s]));
+    const byTitle = new Map(songs.map((s) => [normalizeText(s.ten_bai_hat), s]));
+    let matched = 0;
+    let updated = 0;
+
+    for (const pair of pairs) {
+      const target = byId.get(pair.key.toLowerCase()) || byTitle.get(normalizeText(pair.key));
+      if (!target) continue;
+      matched++;
+      const existingLines = target.loi_bai_hat
+        .split(/\r?\n/)
+        .map((l) => l.trim())
+        .filter(Boolean);
+      const normSet = new Set(existingLines.map(normalizeText));
+      let changed = false;
+      for (const cue of pair.cues) {
+        if (!normSet.has(normalizeText(cue))) {
+          existingLines.push(cue);
+          normSet.add(normalizeText(cue));
+          changed = true;
+        }
+      }
+      if (changed) {
+        target.loi_bai_hat = existingLines.join("\n");
+        target.updated_at = new Date().toISOString();
+        updated++;
+      }
+    }
+
+    saveSongs("Đã nhập câu gợi ý");
+    render();
+    showToast(`Đã ghép "${filename}": khớp ${matched}/${pairs.length} dòng, cập nhật ${updated} bài.`);
+  }
+
   function handleImportFile(file) {
     if (!file) return;
     const reader = new FileReader();
@@ -685,6 +781,11 @@
         const text = String(reader.result || "");
         let imported = [];
         if (file.name.toLowerCase().endsWith(".csv") || file.type === "text/csv") {
+          const cuePairs = parseCuePairs(text);
+          if (cuePairs) {
+            applyCuePairsImport(cuePairs, file.name);
+            return;
+          }
           imported = parseCsv(text, file.name);
         } else {
           const parsed = JSON.parse(text);
@@ -959,6 +1060,66 @@
   els.btnExportFn.addEventListener("click", () => exportCategoryJson("foreign_vn", "nhac-ngoai-loi-viet.json"));
   els.btnExportCsv.addEventListener("click", exportCsv);
   els.btnExportVkara.addEventListener("click", exportVkaraJson);
+  els.btnQuickCueMode.addEventListener("click", () => {
+    quickCueMode = !quickCueMode;
+    els.btnQuickCueMode.classList.toggle("active-toggle", quickCueMode);
+    els.btnQuickCueMode.textContent = quickCueMode ? "✓ Đang nhập nhanh" : "✎ Nhập nhanh lời";
+    renderTable();
+    if (quickCueMode) {
+      const firstInput = els.tableBody.querySelector(".quick-cue-input");
+      if (firstInput) firstInput.focus();
+    }
+  });
+  els.tableBody.addEventListener("keydown", (e) => {
+    const input = e.target.closest(".quick-cue-input");
+    if (!input) return;
+    const id = input.dataset.quickCue;
+    if (e.key === "Escape") {
+      const s = songs.find((x) => x.id === id);
+      if (s) input.value = s.loi_bai_hat.replace(/\r?\n/g, " | ");
+      input.blur();
+      return;
+    }
+    if (e.key === "Enter") {
+      e.preventDefault();
+      const s = songs.find((x) => x.id === id);
+      if (s) {
+        const lines = input.value
+          .split(/\s*\|\s*|\r?\n/)
+          .map((x) => x.trim())
+          .filter(Boolean);
+        s.loi_bai_hat = lines.join("\n");
+        s.updated_at = new Date().toISOString();
+        saveSongs("Đã lưu nhanh câu gợi ý");
+        renderStats();
+      }
+      const allInputs = [...els.tableBody.querySelectorAll(".quick-cue-input")];
+      const idx = allInputs.indexOf(input);
+      if (idx >= 0 && idx + 1 < allInputs.length) {
+        allInputs[idx + 1].focus();
+        allInputs[idx + 1].select();
+      } else {
+        showToast("Đã lưu câu gợi ý cho bài cuối trang!");
+      }
+    }
+  });
+  els.tableBody.addEventListener("change", (e) => {
+    const input = e.target.closest(".quick-cue-input");
+    if (!input) return;
+    const s = songs.find((x) => x.id === input.dataset.quickCue);
+    if (!s) return;
+    const lines = input.value
+      .split(/\s*\|\s*|\r?\n/)
+      .map((x) => x.trim())
+      .filter(Boolean);
+    const nextVal = lines.join("\n");
+    if (s.loi_bai_hat !== nextVal) {
+      s.loi_bai_hat = nextVal;
+      s.updated_at = new Date().toISOString();
+      saveSongs("Đã lưu nhanh câu gợi ý");
+      renderStats();
+    }
+  });
   els.fileImport.addEventListener("change", (e) => handleImportFile(e.target.files?.[0]));
   els.btnConfirmImport.addEventListener("click", applyImport);
 
