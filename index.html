@@ -19,7 +19,7 @@
 
       <div class="header-actions">
         <button id="btnAdd" class="btn btn-primary">+ Thêm bài hát</button>
-        <label class="btn btn-secondary file-btn" title="Nhập dữ liệu từ tệp JSON hoặc CSV">
+        <label class="btn btn-secondary file-btn" title="Nhập JSON/CSV đầy đủ hoặc CSV 2 cột (Tên bài hát, Câu gợi ý)">
           ↑ Nhập JSON / CSV
           <input id="fileImport" type="file" accept=".json,.csv,application/json,text/csv" hidden />
         </label>
@@ -119,6 +119,10 @@
         <option value="artist_asc">Sắp xếp: Ca sĩ (A → Z)</option>
         <option value="updated_desc">Sắp xếp: Mới cập nhật</option>
       </select>
+
+      <button id="btnQuickCueMode" type="button" class="btn btn-secondary" title="Hiện ô nhập nhanh câu gợi ý ngay trên từng dòng (gõ xong nhấn Enter để lưu & nhảy dòng kế)">
+        ✎ Nhập nhanh lời
+      </button>
 
       <button id="btnResetDemo" class="btn btn-ghost" title="Khôi phục lại 2 tệp danh mục gốc data/nhac-viet.json & nhac-ngoai-loi-viet.json">
         Khôi phục gốc
