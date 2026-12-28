@@ -907,6 +907,42 @@ tbody tr:last-child td { border-bottom: none; }
   color: #cbd5e1;
 }
 
+.btn-secondary.active-toggle {
+  background: rgba(124, 92, 255, 0.28);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.quick-cue-wrap {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.quick-cue-input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 0.86rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.quick-cue-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(124, 92, 255, 0.28);
+}
+
+.quick-cue-hint {
+  margin-top: 4px;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
 @media (max-width: 960px) {
   .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .remote-grid { grid-template-columns: 1fr; }
