@@ -48,8 +48,12 @@
       <button type="button" class="tab" role="tab" data-cat="foreign_vn">
         Nhạc ngoại lời Việt <span id="tabCountFn" class="tab-count">0</span>
       </button>
+      <button type="button" class="tab tab-about" role="tab" data-cat="about">
+        © Tác giả &amp; Cập nhật
+      </button>
     </div>
 
+    <div id="catalogWorkspace">
     <section class="stats-grid" aria-label="Thống kê kho bài hát">
       <article class="stat-card">
         <span class="stat-label">Tổng số bài hát</span>
@@ -153,6 +157,78 @@
         <button id="btnNextPage" type="button" class="btn btn-secondary btn-sm">Trang sau →</button>
       </div>
     </main>
+    </div>
+
+    <!-- Tab Tác giả & Cập nhật từ GitHub -->
+    <section id="aboutPanel" class="about-panel" hidden aria-label="Thông tin tác giả và cập nhật ứng dụng">
+      <div class="about-card author-card">
+        <div class="author-badge" aria-hidden="true">©</div>
+        <div>
+          <span class="about-eyebrow">Quyền tác giả</span>
+          <h2 class="author-name">Huy Nguyễn</h2>
+          <p class="author-meta">Tạo vào <strong>Tháng 12/2026</strong> • Phiên bản ứng dụng <code id="localAppVersion">v1.1.0</code></p>
+          <p class="author-desc">
+            Ứng dụng <strong>Kho bài hát karaoke cập nhật</strong> được xây dựng để quản lý, thống kê, tra cứu và đồng bộ danh sách bài hát karaoke (Nhạc Việt &amp; Nhạc ngoại lời Việt) với ứng dụng tìm tên bài hát.
+          </p>
+          <div class="author-links">
+            <a class="btn btn-secondary btn-sm" href="https://github.com/huynguyenscb/kho-bai-hat-karaoke-cap-nhat" target="_blank" rel="noopener noreferrer">
+              Mở kho GitHub ↗
+            </a>
+            <span class="counter">Phiên bản dữ liệu cục bộ: <code id="localCatalogVersion">2026.12.29-1</code></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-card update-card">
+        <div class="update-head">
+          <div>
+            <span class="about-eyebrow">Cập nhật trực tuyến từ máy chủ GitHub</span>
+            <h3 class="update-title">Kiểm tra &amp; tải phiên bản mới</h3>
+          </div>
+          <span id="netStatusBadge" class="badge badge-ok">Đang kiểm tra mạng...</span>
+        </div>
+
+        <p class="update-desc">
+          Kết nối trực tiếp đến <code>github.com/huynguyenscb/kho-bai-hat-karaoke-cap-nhat</code> để kiểm tra phiên bản ứng dụng mới và tải danh mục bài hát mới nhất về thiết bị. <strong>Yêu cầu thiết bị có kết nối Internet.</strong>
+        </p>
+
+        <div class="update-options">
+          <label class="checkbox-row">
+            <input id="chkKeepLocalLyrics" type="checkbox" checked />
+            <span>Giữ lại lời bài hát / câu gợi ý bạn đã tự nhập trên máy khi gộp cập nhật</span>
+          </label>
+        </div>
+
+        <div class="update-actions">
+          <button id="btnCheckUpdate" type="button" class="btn btn-primary">
+            ↻ Cập nhật ứng dụng từ GitHub
+          </button>
+          <a id="btnOpenRelease" class="btn btn-accent" href="https://github.com/huynguyenscb/kho-bai-hat-karaoke-cap-nhat" target="_blank" rel="noopener noreferrer" hidden>
+            ↓ Mở trang tải bản mới trên GitHub
+          </a>
+        </div>
+
+        <div id="updateStatusBox" class="update-status-box" role="status" aria-live="polite">
+          Chưa kiểm tra cập nhật trong phiên này. Bấm nút <strong>Cập nhật ứng dụng từ GitHub</strong> để kiểm tra phiên bản mới nhất.
+        </div>
+
+        <div id="remoteInfoGrid" class="remote-grid" hidden>
+          <div class="remote-item">
+            <span class="remote-label">Phiên bản trên GitHub</span>
+            <strong id="remoteAppVer">—</strong>
+          </div>
+          <div class="remote-item">
+            <span class="remote-label">Bản dữ liệu trên GitHub</span>
+            <strong id="remoteCatVer">—</strong>
+          </div>
+          <div class="remote-item">
+            <span class="remote-label">Lần đồng bộ gần nhất</span>
+            <strong id="lastSyncTime">Chưa đồng bộ</strong>
+          </div>
+        </div>
+        <p id="remoteNotes" class="remote-notes" hidden></p>
+      </div>
+    </section>
 
     <footer class="footer">
       <span>
