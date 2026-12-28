@@ -1,0 +1,639 @@
+﻿STT,ID,Tên bài hát,Ca sĩ được ưa chuộng nhất,Phân loại,Thể loại,Nguồn gốc / Tên gốc,Lời bài hát đầy đủ,Cập nhật
+1,vn-0001,Duyên Phận,Như Quỳnh,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+2,vn-0002,Vùng Lá Me Bay,Như Quỳnh,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+3,vn-0003,Sầu Tím Thiệp Hồng,Quang Lê & Lệ Quyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+4,vn-0004,Đắp Mộ Cuộc Tình,Đan Nguyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+5,vn-0005,Về Đâu Mái Tóc Người Thương,Quang Lê,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+6,vn-0006,Thành Phố Buồn,Chế Linh,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+7,vn-0007,Biển Tình,Đàm Vĩnh Hưng,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+8,vn-0008,Chuyện Tình Người Đan Áo,Như Quỳnh,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+9,vn-0009,Ai Cho Tôi Tình Yêu,Lệ Quyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+10,vn-0010,Ai Khổ Vì Ai,Lệ Quyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+11,vn-0011,Áo Em Chưa Mặc Một Lần,Quang Lê,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+12,vn-0012,Áo Mới Cà Mau,Phi Nhung,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+13,vn-0013,Bài Ca Kỷ Niệm,Quang Lê & Như Quỳnh,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+14,vn-0014,Bàn Tay Trắng,Chế Linh,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+15,vn-0015,Bông Điên Điển,Phi Nhung,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+16,vn-0016,Buồn Làm Chi Em Ơi,Hoài Lâm,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+17,vn-0017,Cánh Thiệp Đầu Xuân,Như Quỳnh,Nhạc Việt,Nhạc Xuân / Tết,,,2026-12-29T00:00:00+07:00
+18,vn-0018,Câu Chuyện Đầu Năm,Như Quỳnh,Nhạc Việt,Nhạc Xuân / Tết,,,2026-12-29T00:00:00+07:00
+19,vn-0019,Chuyến Tàu Hoàng Hôn,Lệ Quyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+20,vn-0020,Chuyện Giàn Thiên Lý,Mạnh Đình,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+21,vn-0021,Chuyện Hẹn Hò,Như Quỳnh,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+22,vn-0022,Chuyện Hoa Sim,Như Quỳnh,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+23,vn-0023,Chuyện Tình Lan Và Điệp,Như Quỳnh,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+24,vn-0024,Chuyện Tình Ngưu Lang Chức Nữ,Như Quỳnh,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+25,vn-0025,Chuyện Tình Sông Hương,Quang Lê,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+26,vn-0026,Con Đường Mang Tên Em,Như Quỳnh & Trường Vũ,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+27,vn-0027,Con Đường Xưa Em Đi,Lệ Quyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+28,vn-0028,Cỏ Úa,Bằng Kiều,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+29,vn-0029,Cô Hàng Xóm,Quang Lê,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+30,vn-0030,Cô Thắm Về Làng,Quang Linh,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+31,vn-0031,Còn Thương Rau Đắng Mọc Sau Hè,Hương Lan,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+32,vn-0032,Dã Từ Đêm Mưa,Chế Linh,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+33,vn-0033,Dấu Chân Kỷ Niệm,Thanh Tuyền,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+34,vn-0034,Đập Vỡ Cây Đàn,Quang Lê,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+35,vn-0035,Để Trả Lời Một Câu Hỏi,Lệ Quyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+36,vn-0036,Đêm Buồn Tỉnh Lẻ,Chế Linh,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+37,vn-0037,Đêm Đông,Lệ Quyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+38,vn-0038,Đêm Gành Hào Nghe Điệu Hoài Lang,Phi Nhung,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+39,vn-0039,Đêm Tâm Sự,Lệ Quyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+40,vn-0040,Đoạn Tuyệt,Lệ Quyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+41,vn-0041,Đồi Thông Hai Mộ,Lệ Quyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+42,vn-0042,Đôi Mắt Người Xưa,Quang Lê,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+43,vn-0043,Đời Đá Vàng,Quang Dũng,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+44,vn-0044,Đừng Nói Xa Nhau,Như Quỳnh & Trường Vũ,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+45,vn-0045,Đường Tình Đôi Ngả,Giao Linh,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+46,vn-0046,Đường Xưa Lối Cũ,Quang Lê,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+47,vn-0047,Em Về Kẻo Trời Mưa,Lệ Quyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+48,vn-0048,Em Về Với Người,Như Quỳnh,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+49,vn-0049,Gái Nhà Nghèo,Phương Mỹ Chi,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+50,vn-0050,Giận Hờn,Ngọc Sơn,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+51,vn-0051,Giọt Lệ Đài Trang,Lệ Quyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+52,vn-0052,Gõ Cửa Trái Tim,Quang Lê & Mai Thiên Vân,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+53,vn-0053,Gửi Về Anh,Cẩm Ly,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+54,vn-0054,Hai Lối Mộng,Lệ Quyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+55,vn-0055,Hai Mùa Noel,Như Quỳnh,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+56,vn-0056,Hàn Mặc Tử,Lệ Quyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+57,vn-0057,Hạ Thương,Quang Lê,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+58,vn-0058,Hoa Cài Mái Tóc,Cẩm Ly,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+59,vn-0059,Hoa Mười Giờ,Lệ Quyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+60,vn-0060,Hoa Sứ Nhà Nàng,Chế Linh,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+61,vn-0061,Hoa Tím Người Xưa,Quang Lê,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+62,vn-0062,Hoa Trinh Nữ,Trường Vũ,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+63,vn-0063,Hồi Tưởng,Chế Linh,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+64,vn-0064,Hương Tóc Mạ Non,Cẩm Ly & Quốc Đại,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+65,vn-0065,Kể Chuyện Trong Đêm,Như Quỳnh,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+66,vn-0066,Kỷ Niệm Nào Buồn,Lệ Quyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+67,vn-0067,Kiếp Cầm Ca,Lệ Quyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+68,vn-0068,Kiếp Nghèo,Chế Linh,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+69,vn-0069,Lan Và Điệp,Hương Lan,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+70,vn-0070,Lạ Lùng,Vũ.,Nhạc Việt,Indie / Acoustic,,,2026-12-29T00:00:00+07:00
+71,vn-0071,Lá Diêu Bông,Như Quỳnh,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+72,vn-0072,Lá Thư Trần Thế,Đan Nguyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+73,vn-0073,Lâu Đài Tình Ái,Đàm Vĩnh Hưng,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+74,vn-0074,Liên Khúc Nhẫn Cỏ Cho Em,Trường Vũ,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+75,vn-0075,Lòng Mẹ,Ngọc Sơn,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+76,vn-0076,Lối Về Đất Mẹ,Quang Lê,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+77,vn-0077,Lỡ Hẹn,Cẩm Ly,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+78,vn-0078,Lời Đắng Cho Cuộc Tình,Đàm Vĩnh Hưng,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+79,vn-0079,Lời Tình Viết Vội,Chế Linh,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+80,vn-0080,Mùa Xuân Của Mẹ,Như Quỳnh,Nhạc Việt,Nhạc Xuân / Tết,,,2026-12-29T00:00:00+07:00
+81,vn-0081,Mùa Xuân Đó Có Em,Đan Nguyên,Nhạc Việt,Nhạc Xuân / Tết,,,2026-12-29T00:00:00+07:00
+82,vn-0082,Mười Năm Tình Cũ,Chế Linh,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+83,vn-0083,Mười Thương,Cẩm Ly,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+84,vn-0084,Mưa Nửa Đêm,Lệ Quyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+85,vn-0085,Mưa Đêm Tỉnh Nhỏ,Quang Lê,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+86,vn-0086,Mưa Rừng,Lệ Quyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+87,vn-0087,Mưa Phi Trường,Lam Trường,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+88,vn-0088,Nỗi Buồn Gác Trọ,Lệ Quyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+89,vn-0089,Nỗi Buồn Hoa Phượng,Lệ Quyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+90,vn-0090,Nỗi Buồn Mẹ Tôi,Phương Mỹ Chi,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+91,vn-0091,Nửa Đêm Ngoài Phố,Lệ Quyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+92,vn-0092,Nước Mắt Mẹ Hiền,Quang Lê,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+93,vn-0093,Nụ Cười Sơn Cước,Quang Dũng,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+94,vn-0094,Ngại Ngùng,Như Quỳnh,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+95,vn-0095,Ngày Buồn,Lệ Quyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+96,vn-0096,Ngày Em Đi,Bằng Kiều,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+97,vn-0097,Nghẹn Ngào,Như Quỳnh,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+98,vn-0098,Nghèo,Trường Vũ,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+99,vn-0099,Người Em Sầu Mộng,Quang Dũng,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+100,vn-0100,Người Em Vỹ Dạ,Quang Lê,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+101,vn-0101,Người Mang Tâm Sự,Như Quỳnh,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+102,vn-0102,Người Ngoài Phố,Lệ Quyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+103,vn-0103,Người Tình Không Đến,Như Quỳnh,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+104,vn-0104,Nhẫn Cỏ Cho Em,Trường Vũ,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+105,vn-0105,Nhật Ký Đời Tôi,Chế Linh,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+106,vn-0106,Nhật Ký Hai Đứa Mình,Quang Lê,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+107,vn-0107,Nhớ Người Yêu,Trường Vũ,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+108,vn-0108,Nhớ Nhau Hoài,Lệ Quyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+109,vn-0109,Phố Đêm,Như Quỳnh,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+110,vn-0110,Phố Buồn,Chế Linh,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+111,vn-0111,Phút Cuối,Bằng Kiều,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+112,vn-0112,Phương Xa Nhớ Mẹ,Quang Lê,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+113,vn-0113,Quê Em Mùa Nước Lũ,Phương Mỹ Chi,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+114,vn-0114,Rau Đắng Mọc Sau Hè,Cẩm Ly,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+115,vn-0115,Rừng Lá Thấp,Đan Nguyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+116,vn-0116,Sầu Lẻ Bóng,Lệ Quyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+117,vn-0117,Sa Mưa Giông,Hương Lan,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+118,vn-0118,Sông Quê,Cẩm Ly & Quốc Đại,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+119,vn-0119,Sương Trắng Miền Quê Ngoại,Quang Lê,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+120,vn-0120,Tâm Sự Với Anh,Lệ Quyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+121,vn-0121,Tàu Đêm Năm Cũ,Lệ Quyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+122,vn-0122,Thà Trắng Thà Đen,Chế Linh,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+123,vn-0123,Thành Phố Mưa Bay,Đan Nguyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+124,vn-0124,Thành Phố Sau Lưng,Chế Linh,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+125,vn-0125,Thiệp Hồng Anh Viết Tên Em,Như Quỳnh,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+126,vn-0126,Thương Về Miền Trung,Quang Lê,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+127,vn-0127,Thương Nhau Ngày Mưa,Quang Dũng,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+128,vn-0128,Thương Quá Việt Nam,Quang Linh,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+129,vn-0129,Tiếng Hát Chim Đa Đa,Quang Linh,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+130,vn-0130,Tiếng Sông Hương,Cẩm Ly,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+131,vn-0131,Tiễn Đưa,Lệ Quyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+132,vn-0132,Tình Bơ Vơ,Lệ Quyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+133,vn-0133,Tình Cha,Ngọc Sơn,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+134,vn-0134,Tình Đẹp Mùa Chôm Chôm,Cẩm Ly,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+135,vn-0135,Tình Đời,Chế Linh,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+136,vn-0136,Tình Lúa Duyên Trăng,Cẩm Ly & Quốc Đại,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+137,vn-0137,Tình Lỡ,Lệ Quyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+138,vn-0138,Tình Nghèo Có Nhau,Cẩm Ly,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+139,vn-0139,Tình Thắm Duyên Quê,Quang Linh & Cẩm Ly,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+140,vn-0140,Tình Yêu Trả Lại Trăng Sao,Lệ Quyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+141,vn-0141,Trả Lại Thời Gian,Lệ Quyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+142,vn-0142,Trên Đỉnh Mùa Đông,Quang Dũng,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+143,vn-0143,Trở Về Cát Bụi,Trường Vũ,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+144,vn-0144,Tủi Phận,Phi Nhung,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+145,vn-0145,Túy Ca,Đan Nguyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+146,vn-0146,Tương Tư Nàng Ca Sĩ,Quang Lê,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+147,vn-0147,Tựa Cánh Bèo Trôi,Như Quỳnh,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+148,vn-0148,Về Miền Tây,Cẩm Ly,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+149,vn-0149,Về Quê Ngoại,Quang Lê,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+150,vn-0150,Vọng Cổ Buồn,Cẩm Ly,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+151,vn-0151,Xa Em Kỷ Niệm,Trường Vũ,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+152,vn-0152,Xin Gọi Nhau Là Cố Nhân,Quang Lê,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+153,vn-0153,Xóm Đêm,Lệ Quyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+154,vn-0154,Xuân Này Con Không Về,Quang Lê,Nhạc Việt,Nhạc Xuân / Tết,,,2026-12-29T00:00:00+07:00
+155,vn-0155,Yêu Lầm,Lệ Quyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+156,vn-0156,Diễm Xưa,Khánh Ly,Nhạc Việt,Nhạc Trịnh,,,2026-12-29T00:00:00+07:00
+157,vn-0157,Cát Bụi,Khánh Ly,Nhạc Việt,Nhạc Trịnh,,,2026-12-29T00:00:00+07:00
+158,vn-0158,Hạ Trắng,Khánh Ly,Nhạc Việt,Nhạc Trịnh,,,2026-12-29T00:00:00+07:00
+159,vn-0159,Biển Nhớ,Khánh Ly,Nhạc Việt,Nhạc Trịnh,,,2026-12-29T00:00:00+07:00
+160,vn-0160,Mưa Hồng,Khánh Ly,Nhạc Việt,Nhạc Trịnh,,,2026-12-29T00:00:00+07:00
+161,vn-0161,Nắng Thủy Tinh,Khánh Ly,Nhạc Việt,Nhạc Trịnh,,,2026-12-29T00:00:00+07:00
+162,vn-0162,Tuổi Đá Buồn,Khánh Ly,Nhạc Việt,Nhạc Trịnh,,,2026-12-29T00:00:00+07:00
+163,vn-0163,Còn Tuổi Nào Cho Em,Khánh Ly,Nhạc Việt,Nhạc Trịnh,,,2026-12-29T00:00:00+07:00
+164,vn-0164,Một Cõi Đi Về,Khánh Ly,Nhạc Việt,Nhạc Trịnh,,,2026-12-29T00:00:00+07:00
+165,vn-0165,Như Cánh Vạc Bay,Hồng Nhung,Nhạc Việt,Nhạc Trịnh,,,2026-12-29T00:00:00+07:00
+166,vn-0166,Ru Ta Ngậm Ngùi,Khánh Ly,Nhạc Việt,Nhạc Trịnh,,,2026-12-29T00:00:00+07:00
+167,vn-0167,Ru Đời Đi Nhé,Khánh Ly,Nhạc Việt,Nhạc Trịnh,,,2026-12-29T00:00:00+07:00
+168,vn-0168,Ru Em Từng Ngón Xuân Nồng,Hồng Nhung,Nhạc Việt,Nhạc Trịnh,,,2026-12-29T00:00:00+07:00
+169,vn-0169,Nhìn Những Mùa Thu Đi,Khánh Ly,Nhạc Việt,Nhạc Trịnh,,,2026-12-29T00:00:00+07:00
+170,vn-0170,Đêm Thấy Ta Là Thác Đổ,Quang Dũng,Nhạc Việt,Nhạc Trịnh,,,2026-12-29T00:00:00+07:00
+171,vn-0171,Để Gió Cuốn Đi,Hồng Nhung,Nhạc Việt,Nhạc Trịnh,,,2026-12-29T00:00:00+07:00
+172,vn-0172,Ngẫu Nhiên,Hồng Nhung,Nhạc Việt,Nhạc Trịnh,,,2026-12-29T00:00:00+07:00
+173,vn-0173,Chiều Một Mình Qua Phố,Quang Dũng,Nhạc Việt,Nhạc Trịnh,,,2026-12-29T00:00:00+07:00
+174,vn-0174,Phôi Pha,Khánh Ly,Nhạc Việt,Nhạc Trịnh,,,2026-12-29T00:00:00+07:00
+175,vn-0175,Quỳnh Hương,Hồng Nhung,Nhạc Việt,Nhạc Trịnh,,,2026-12-29T00:00:00+07:00
+176,vn-0176,Rừng Xưa Đã Khép,Quang Dũng,Nhạc Việt,Nhạc Trịnh,,,2026-12-29T00:00:00+07:00
+177,vn-0177,Sóng Về Đâu,Hồng Nhung,Nhạc Việt,Nhạc Trịnh,,,2026-12-29T00:00:00+07:00
+178,vn-0178,Tình Nhớ,Quang Dũng,Nhạc Việt,Nhạc Trịnh,,,2026-12-29T00:00:00+07:00
+179,vn-0179,Tình Sầu,Khánh Ly,Nhạc Việt,Nhạc Trịnh,,,2026-12-29T00:00:00+07:00
+180,vn-0180,Tình Xa,Khánh Ly,Nhạc Việt,Nhạc Trịnh,,,2026-12-29T00:00:00+07:00
+181,vn-0181,Tôi Ơi Đừng Tuyệt Vọng,Khánh Ly,Nhạc Việt,Nhạc Trịnh,,,2026-12-29T00:00:00+07:00
+182,vn-0182,Ướt Mi,Khánh Ly,Nhạc Việt,Nhạc Trịnh,,,2026-12-29T00:00:00+07:00
+183,vn-0183,Vết Lăn Trầm,Khánh Ly,Nhạc Việt,Nhạc Trịnh,,,2026-12-29T00:00:00+07:00
+184,vn-0184,Xin Trả Nợ Người,Quang Dũng,Nhạc Việt,Nhạc Trịnh,,,2026-12-29T00:00:00+07:00
+185,vn-0185,Ở Trọ,Hồng Nhung,Nhạc Việt,Nhạc Trịnh,,,2026-12-29T00:00:00+07:00
+186,vn-0186,Nối Vòng Tay Lớn,Hợp ca,Nhạc Việt,Nhạc Trịnh,,,2026-12-29T00:00:00+07:00
+187,vn-0187,Hoa Vàng Mấy Độ,Hồng Nhung,Nhạc Việt,Nhạc Trịnh,,,2026-12-29T00:00:00+07:00
+188,vn-0188,Gọi Tên Bốn Mùa,Khánh Ly,Nhạc Việt,Nhạc Trịnh,,,2026-12-29T00:00:00+07:00
+189,vn-0189,Dấu Chân Địa Đàng,Khánh Ly,Nhạc Việt,Nhạc Trịnh,,,2026-12-29T00:00:00+07:00
+190,vn-0190,Em Còn Nhớ Hay Em Đã Quên,Hồng Nhung,Nhạc Việt,Nhạc Trịnh,,,2026-12-29T00:00:00+07:00
+191,vn-0191,Bống Bồng Ơi,Hồng Nhung,Nhạc Việt,Nhạc Trịnh,,,2026-12-29T00:00:00+07:00
+192,vn-0192,Riêng Một Góc Trời,Tuấn Ngọc,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+193,vn-0193,Mắt Biếc,Tuấn Ngọc,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+194,vn-0194,Áo Lụa Hà Đông,Quang Dũng,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+195,vn-0195,Bài Không Tên Số 4,Lệ Quyên,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+196,vn-0196,Bài Không Tên Số 7,Lệ Quyên,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+197,vn-0197,Bài Không Tên Số 8,Lệ Quyên,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+198,vn-0198,Bài Không Tên Cuối Cùng,Lệ Quyên,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+199,vn-0199,Bản Tình Cuối,Bằng Kiều,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+200,vn-0200,Bản Tình Ca Cho Em,Quang Dũng,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+201,vn-0201,Còn Ta Với Nồng Nàn,Quang Dũng,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+202,vn-0202,Dạ Khúc Cho Tình Nhân,Đàm Vĩnh Hưng,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+203,vn-0203,Dấu Tình Sầu,Tuấn Ngọc,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+204,vn-0204,Dư Âm,Quang Dũng,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+205,vn-0205,Đưa Em Tìm Động Hoa Vàng,Bằng Kiều,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+206,vn-0206,Gửi Gió Cho Mây Ngàn Bay,Tuấn Ngọc,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+207,vn-0207,Họa Mi Hót Trong Mưa,Hồng Nhung,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+208,vn-0208,Kiếp Nào Có Yêu Nhau,Lệ Quyên,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+209,vn-0209,Mắt Lệ Cho Người,Lệ Quyên,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+210,vn-0210,Mùa Thu Chết,Bằng Kiều,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+211,vn-0211,Mùa Thu Cho Em,Quang Dũng,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+212,vn-0212,Niệm Khúc Cuối,Quang Dũng,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+213,vn-0213,Ngày Xưa Hoàng Thị,Thái Thanh,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+214,vn-0214,Nỗi Đau Muộn Màng,Quang Dũng,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+215,vn-0215,Nụ Tầm Xuân,Quang Dũng,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+216,vn-0216,Phố Xa,Quang Dũng,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+217,vn-0217,Rồi Mai Tôi Đưa Em,Tuấn Ngọc,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+218,vn-0218,Tóc Mây,Tuấn Ngọc,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+219,vn-0219,Tình Khúc Thứ Nhất,Quang Dũng,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+220,vn-0220,Tình Khúc Buồn,Quang Dũng,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+221,vn-0221,Trái Tim Mùa Thu,Bằng Kiều,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+222,vn-0222,Trở Về Bến Mơ,Quang Dũng,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+223,vn-0223,Về Đây Nghe Em,Tuấn Ngọc,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+224,vn-0224,Xin Còn Gọi Tên Nhau,Lệ Quyên,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+225,vn-0225,Yêu Em Dài Lâu,Đức Huy,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+226,vn-0226,Đường Xa Ướt Mưa,Đức Huy,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+227,vn-0227,Và Con Tim Đã Vui Trở Lại,Đức Huy,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+228,vn-0228,Như Đã Dấu Yêu,Đức Huy,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+229,vn-0229,Cơn Mưa Phùn,Đức Huy,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+230,vn-0230,Người Tình Trăm Năm,Đức Huy,Nhạc Việt,Tiền chiến / Tình khúc,,,2026-12-29T00:00:00+07:00
+231,vn-0231,Chân Tình,Vân Trường,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+232,vn-0232,Tình Thôi Xót Xa,Lam Trường,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+233,vn-0233,Gót Hồng,Lam Trường,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+234,vn-0234,Katy Katy,Lam Trường,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+235,vn-0235,Giấc Mơ Tuyệt Vời,Lam Trường,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+236,vn-0236,Đôi Giày Vải,Lam Trường,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+237,vn-0237,Mùa Đông Sẽ Qua,Lam Trường,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+238,vn-0238,Dòng Sông Lơ Đãng,Đan Trường,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+239,vn-0239,Đi Về Nơi Xa,Đan Trường,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+240,vn-0240,Tình Khúc Vàng,Đan Trường,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+241,vn-0241,Bước Chân Lẻ Loi,Đan Trường,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+242,vn-0242,Chim Trắng Mồ Côi,Đan Trường & Cẩm Ly,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+243,vn-0243,Dĩ Vãng Cuộc Tình,Tuấn Hưng,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+244,vn-0244,Kiếp Đỏ Đen,Duy Mạnh,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+245,vn-0245,Tình Em Là Đại Dương,Duy Mạnh,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+246,vn-0246,Hãy Về Đây Bên Anh,Duy Mạnh,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+247,vn-0247,Cầu Vồng Khuyết,Tuấn Hưng,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+248,vn-0248,Tìm Lại Bầu Trời,Tuấn Hưng,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+249,vn-0249,Nắm Lấy Tay Anh,Tuấn Hưng,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+250,vn-0250,Tình Yêu Lung Linh,Tuấn Hưng,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+251,vn-0251,Ước Gì,Mỹ Tâm,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+252,vn-0252,Họa Mi Tóc Nâu,Mỹ Tâm,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+253,vn-0253,Cây Đàn Sinh Viên,Mỹ Tâm,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+254,vn-0254,Chuyện Như Chưa Bắt Đầu,Mỹ Tâm,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+255,vn-0255,Nhé Anh,Mỹ Tâm,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+256,vn-0256,Tóc Nâu Môi Trầm,Mỹ Tâm,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+257,vn-0257,Nụ Hôn Bất Ngờ,Mỹ Tâm,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+258,vn-0258,Trống Vắng,Phương Thanh,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+259,vn-0259,Giã Từ Dĩ Vãng,Phương Thanh,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+260,vn-0260,Một Thời Đã Xa,Phương Thanh,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+261,vn-0261,Tình Cờ,Phương Thanh,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+262,vn-0262,Khi Giấc Mơ Về,Phương Thanh,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+263,vn-0263,Thà Rằng Như Thế,Ưng Hoàng Phúc,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+264,vn-0264,Người Ta Nói,Ưng Hoàng Phúc,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+265,vn-0265,Vì Sao Trong Lòng Tôi,Ưng Hoàng Phúc,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+266,vn-0266,Vẫn Nhớ,Jimmii Nguyễn,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+267,vn-0267,Tình Xưa Nghĩa Cũ,Jimmii Nguyễn,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+268,vn-0268,Khói Thuốc Đợi Chờ,Jimmii Nguyễn,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+269,vn-0269,Nhớ Về Em,Jimmii Nguyễn,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+270,vn-0270,Bức Thư Tình Đầu Tiên,Tấn Minh,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+271,vn-0271,Chiếc Khăn Gió Ấm,Khánh Phương,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+272,vn-0272,Tựa Vào Vai Anh,Khánh Phương,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+273,vn-0273,Cầu Vồng Sau Mưa,Cao Thái Sơn,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+274,vn-0274,Con Đường Mưa,Cao Thái Sơn,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+275,vn-0275,Khóc Trong Đêm,Lý Hải,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+276,vn-0276,Liều Thuốc Cho Trái Tim,Lý Hải,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+277,vn-0277,Trọn Đời Bên Em,Lý Hải,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+278,vn-0278,Nỗi Đau Xót Xa,Minh Vương M4U,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+279,vn-0279,Yêu Lại Từ Đầu,Khắc Việt,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+280,vn-0280,Quên,Khắc Việt,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+281,vn-0281,Khó,Nam Cường,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+282,vn-0282,Bay Giữa Ngân Hà,Nam Cường,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+283,vn-0283,Công Chúa Bong Bóng,Bảo Thy,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+284,vn-0284,Khóc Thêm Lần Nữa,Bảo Thy,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+285,vn-0285,Ngôi Nhà Hoa Hồng,Bảo Thy & Quang Vinh,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+286,vn-0286,Miền Cát Trắng,Quang Vinh,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+287,vn-0287,Tình Yêu Tìm Thấy,Quang Vinh,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+288,vn-0288,Bụi Bay Vào Mắt,Phạm Quỳnh Anh,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+289,vn-0289,Không Đau Vì Quá Đau,Phạm Quỳnh Anh,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+290,vn-0290,Tình Yêu Cao Thượng,Phạm Quỳnh Anh,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+291,vn-0291,Càng Khó Càng Yêu,Bảo Thy,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+292,vn-0292,Vầng Trăng Khóc,Nhật Tinh Anh & Khánh Ngọc,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+293,vn-0293,Xe Đạp,Thùy Chi & M4U,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+294,vn-0294,Giấc Mơ Trưa,Thùy Chi,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+295,vn-0295,Mưa,Thùy Chi & M4U,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+296,vn-0296,Mùa Đông Không Lạnh,Akira Phan,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+297,vn-0297,Đợi Chờ Là Hạnh Phúc,Akira Phan,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+298,vn-0298,Lặng Thầm,Noo Phước Thịnh,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+299,vn-0299,Mất Em,Noo Phước Thịnh,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+300,vn-0300,Gạt Đi Nước Mắt,Noo Phước Thịnh,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+301,vn-0301,Thương Em Là Điều Anh Không Thể Ngờ,Noo Phước Thịnh,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+302,vn-0302,Nửa Vầng Trăng,Đàm Vĩnh Hưng,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+303,vn-0303,Say Tình,Đàm Vĩnh Hưng,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+304,vn-0304,Xin Lỗi Tình Yêu,Đàm Vĩnh Hưng,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+305,vn-0305,Bình Minh Sẽ Mang Em Đi,Đàm Vĩnh Hưng,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+306,vn-0306,Giới Hạn Nào Cho Chúng Ta,Đàm Vĩnh Hưng,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+307,vn-0307,Đêm Lao Xao,Phương Thanh,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+308,vn-0308,Hãy Hát Lên,Mỹ Tâm,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+309,vn-0309,Dẫu Có Lỗi Lầm,Bằng Kiều,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+310,vn-0310,Trái Tim Bên Lề,Bằng Kiều,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+311,vn-0311,Nơi Tình Yêu Bắt Đầu,Bằng Kiều & Lam Anh,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+312,vn-0312,Em Ơi Hà Nội Phố,Bằng Kiều,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+313,vn-0313,Hà Nội Mùa Vắng Những Cơn Mưa,Cẩm Vân,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+314,vn-0314,Bông Hoa Đẹp Nhất,Quân A.P,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+315,vn-0315,Anh Nhà Ở Đâu Thế,AMEE,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+316,vn-0316,Giấc Mơ Chapi,Y Moan,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+317,vn-0317,Đôi Mắt Pleiku,Siu Black,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+318,vn-0318,Ly Cà Phê Ban Mê,Siu Black,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+319,vn-0319,Tìm Lại,Microwave,Nhạc Việt,Rock / Alternative,,,2026-12-29T00:00:00+07:00
+320,vn-0320,Tâm Hồn Của Đá,Bức Tường,Nhạc Việt,Rock / Alternative,,,2026-12-29T00:00:00+07:00
+321,vn-0321,Đường Đến Ngày Vinh Quang,Bức Tường,Nhạc Việt,Rock / Alternative,,,2026-12-29T00:00:00+07:00
+322,vn-0322,Mắt Đen,Bức Tường,Nhạc Việt,Rock / Alternative,,,2026-12-29T00:00:00+07:00
+323,vn-0323,Bông Hồng Thủy Tinh,Bức Tường,Nhạc Việt,Rock / Alternative,,,2026-12-29T00:00:00+07:00
+324,vn-0324,Cơn Mưa Tháng Năm,Bức Tường,Nhạc Việt,Rock / Alternative,,,2026-12-29T00:00:00+07:00
+325,vn-0325,Ngồi Hát Đỡ Buồn,Trúc Nhân,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+326,vn-0326,Sài Gòn Đẹp Lắm,Y Vân,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+327,vn-0327,Nhật Ký Của Mẹ,Hiền Thục,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+328,vn-0328,Yêu Dấu Theo Gió Bay,Hiền Thục,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+329,vn-0329,Honey,Hồ Quỳnh Hương,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+330,vn-0330,Anh,Hồ Quỳnh Hương,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+331,vn-0331,Hoang Mang,Hồ Quỳnh Hương,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+332,vn-0332,Vũ Điệu Hoang Dã,Hồ Quỳnh Hương,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+333,vn-0333,Còn Lại Nỗi Cô Đơn,Bằng Kiều,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+334,vn-0334,Giấc Mơ Có Thật,Lệ Quyên,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+335,vn-0335,Thôi Đừng Chiêm Bao,Lệ Quyên,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+336,vn-0336,Nếu Em Được Chọn Lựa,Lệ Quyên,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+337,vn-0337,Để Nhớ Một Thời Ta Đã Yêu,Lệ Quyên,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+338,vn-0338,Đêm Cô Đơn,Lệ Quyên,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+339,vn-0339,Tình Yêu Màu Nắng,Đoàn Thúy Trang,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+340,vn-0340,Dấu Mưa,Trung Quân,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+341,vn-0341,Chuyện Mưa,Trung Quân,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+342,vn-0342,Gọi Mưa,Trung Quân,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+343,vn-0343,Trót Yêu,Trung Quân,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+344,vn-0344,Tình Nào Không Như Tình Đầu,Trung Quân,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+345,vn-0345,Cơn Mưa Tình Yêu,Hà Anh Tuấn & Phương Linh,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+346,vn-0346,Thiên Đường Gọi Tên,Hà Anh Tuấn & Phương Linh,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+347,vn-0347,Chờ Đông,Lệ Quyên,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+348,vn-0348,Thu Cuối,Mr.T & Yanbi & Hằng BingBoong,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+349,vn-0349,Forever Alone,JustaTee,Nhạc Việt,Rap / Hip-Hop / R&B,,,2026-12-29T00:00:00+07:00
+350,vn-0350,Người Ấy,Trịnh Thăng Bình,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+351,vn-0351,Đã Biết Sẽ Có Ngày Hôm Qua,Trịnh Thăng Bình,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+352,vn-0352,Tâm Sự Tuổi 30,Trịnh Thăng Bình,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+353,vn-0353,Ánh Nắng Của Anh,Đức Phúc,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+354,vn-0354,Hơn Cả Yêu,Đức Phúc,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+355,vn-0355,Ngày Đầu Tiên,Đức Phúc,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+356,vn-0356,Em Đồng Ý (I Do),Đức Phúc,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+357,vn-0357,Cắt Đôi Nỗi Sầu,Tăng Duy Tân,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+358,vn-0358,Bên Trên Tầng Lầu,Tăng Duy Tân,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+359,vn-0359,Ngây Thơ,Tăng Duy Tân,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+360,vn-0360,Dạ Vũ,Tăng Duy Tân,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+361,vn-0361,Bật Tình Yêu Lên,Tăng Duy Tân & Hòa Minzy,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+362,vn-0362,Nơi Này Có Anh,Sơn Tùng M-TP,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+363,vn-0363,Cơn Mưa Ngang Qua,Sơn Tùng M-TP,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+364,vn-0364,Em Của Ngày Hôm Qua,Sơn Tùng M-TP,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+365,vn-0365,Lạc Trôi,Sơn Tùng M-TP,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+366,vn-0366,Chúng Ta Không Thuộc Về Nhau,Sơn Tùng M-TP,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+367,vn-0367,Chạy Ngay Đi,Sơn Tùng M-TP,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+368,vn-0368,Hãy Trao Cho Anh,Sơn Tùng M-TP,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+369,vn-0369,Có Chắc Yêu Là Đây,Sơn Tùng M-TP,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+370,vn-0370,Muộn Rồi Mà Sao Còn,Sơn Tùng M-TP,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+371,vn-0371,Chúng Ta Của Hiện Tại,Sơn Tùng M-TP,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+372,vn-0372,Chúng Ta Của Tương Lai,Sơn Tùng M-TP,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+373,vn-0373,Đừng Làm Trái Tim Anh Đau,Sơn Tùng M-TP,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+374,vn-0374,Buông Đôi Tay Nhau Ra,Sơn Tùng M-TP,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+375,vn-0375,Âm Thầm Bên Em,Sơn Tùng M-TP,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+376,vn-0376,Chắc Ai Đó Sẽ Về,Sơn Tùng M-TP,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+377,vn-0377,Nắng Ấm Xa Dần,Sơn Tùng M-TP,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+378,vn-0378,Phía Sau Một Cô Gái,Soobin Hoàng Sơn,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+379,vn-0379,Đi Để Trở Về,Soobin Hoàng Sơn,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+380,vn-0380,Xin Đừng Lặng Im,Soobin Hoàng Sơn,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+381,vn-0381,Vài Lần Đón Đưa,Soobin Hoàng Sơn,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+382,vn-0382,Tháng Năm,Soobin Hoàng Sơn,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+383,vn-0383,Nếu Ngày Ấy,Soobin Hoàng Sơn,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+384,vn-0384,Giá Như,Soobin Hoàng Sơn,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+385,vn-0385,Nàng Thơ,Hoàng Dũng,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+386,vn-0386,Chờ Anh Nhé,Hoàng Dũng,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+387,vn-0387,Đôi Mươi,Hoàng Dũng,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+388,vn-0388,Tháng Tư Là Lời Nói Dối Của Em,Hà Anh Tuấn,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+389,vn-0389,Xuân Thì,Hà Anh Tuấn,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+390,vn-0390,Tuyết Rơi Mùa Hè,Hà Anh Tuấn,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+391,vn-0391,Hoa Nở Không Màu,Hoài Lâm,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+392,vn-0392,Như Những Phút Ban Đầu,Hoài Lâm,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+393,vn-0393,Có Khi,Hoài Lâm,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+394,vn-0394,Sóng Gió,Jack & K-ICM,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+395,vn-0395,Hồng Nhan,Jack,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+396,vn-0396,Bạc Phận,Jack & K-ICM,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+397,vn-0397,Em Gì Ơi,Jack & K-ICM,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+398,vn-0398,Hoa Hải Đường,Jack,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+399,vn-0399,Đom Đóm,Jack,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+400,vn-0400,Thiên Lý Ơi,Jack,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+401,vn-0401,Một Bước Yêu Vạn Dặm Đau,Mr. Siro,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+402,vn-0402,Lắng Nghe Nước Mắt,Mr. Siro,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+403,vn-0403,Dưới Những Cơn Mưa,Mr. Siro,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+404,vn-0404,Tình Yêu Chắp Vá,Mr. Siro,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+405,vn-0405,Chạm Đáy Nỗi Đau,ERIK,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+406,vn-0406,Sau Tất Cả,ERIK,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+407,vn-0407,Em Không Sai Chúng Ta Sai,ERIK,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+408,vn-0408,Có Tất Cả Nhưng Thiếu Anh,ERIK,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+409,vn-0409,Ghen,ERIK & MIN,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+410,vn-0410,Ai Chung Tình Được Mãi,Đinh Tùng Huy,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+411,vn-0411,Ngày Chưa Giông Bão,Bùi Lan Hương,Nhạc Việt,Nhạc phim / OST,,,2026-12-29T00:00:00+07:00
+412,vn-0412,Mặt Mộc,Phạm Nguyên Ngọc & Vanh,Nhạc Việt,Indie / Acoustic,,,2026-12-29T00:00:00+07:00
+413,vn-0413,Có Chàng Trai Viết Lên Cây,Phan Mạnh Quỳnh,Nhạc Việt,Nhạc phim / OST,,,2026-12-29T00:00:00+07:00
+414,vn-0414,Vợ Người Ta,Phan Mạnh Quỳnh,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+415,vn-0415,Từ Đó,Phan Mạnh Quỳnh,Nhạc Việt,Nhạc phim / OST,,,2026-12-29T00:00:00+07:00
+416,vn-0416,Nước Ngoài,Phan Mạnh Quỳnh,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+417,vn-0417,Sao Cha Không,Phan Mạnh Quỳnh,Nhạc Việt,Nhạc phim / OST,,,2026-12-29T00:00:00+07:00
+418,vn-0418,Sau Lời Từ Khước,Phan Mạnh Quỳnh,Nhạc Việt,Nhạc phim / OST,,,2026-12-29T00:00:00+07:00
+419,vn-0419,Hồi Ức,Phan Mạnh Quỳnh,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+420,vn-0420,Em Gái Mưa,Hương Tràm,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+421,vn-0421,Duyên Mình Lỡ,Hương Tràm,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+422,vn-0422,Ngốc,Hương Tràm,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+423,vn-0423,Cho Em Gần Anh Thêm Chút Nữa,Hương Tràm,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+424,vn-0424,Bùa Yêu,Bích Phương,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+425,vn-0425,Đi Đu Đưa Đi,Bích Phương,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+426,vn-0426,Gửi Anh Xa Nhớ,Bích Phương,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+427,vn-0427,Bao Giờ Lấy Chồng,Bích Phương,Nhạc Việt,Nhạc Xuân / Tết,,,2026-12-29T00:00:00+07:00
+428,vn-0428,Mình Yêu Nhau Đi,Bích Phương,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+429,vn-0429,Có Khi Nào Rời Xa,Bích Phương,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+430,vn-0430,Rời Bỏ,Hòa Minzy,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+431,vn-0431,Không Thể Cùng Nhau Suốt Kiếp,Hòa Minzy,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+432,vn-0432,Thị Mầu,Hòa Minzy,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+433,vn-0433,Bắc Bling,Hòa Minzy,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+434,vn-0434,Để Mị Nói Cho Mà Nghe,Hoàng Thùy Linh,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+435,vn-0435,See Tình,Hoàng Thùy Linh,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+436,vn-0436,Gieo Quẻ,Hoàng Thùy Linh,Nhạc Việt,Nhạc Xuân / Tết,,,2026-12-29T00:00:00+07:00
+437,vn-0437,Duyên Âm,Hoàng Thùy Linh,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+438,vn-0438,Waiting For You,MONO,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+439,vn-0439,Chăm Hoa,MONO,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+440,vn-0440,Em Là,MONO,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+441,vn-0441,Có Em Chờ,MIN,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+442,vn-0442,Trên Tình Bạn Dưới Tình Yêu,MIN,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+443,vn-0443,Đừng Yêu Nữa Em Mệt Rồi,MIN,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+444,vn-0444,Yêu,MIN,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+445,vn-0445,Nơi Tình Yêu Kết Thúc,Bùi Anh Tuấn,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+446,vn-0446,Hẹn Một Mai,Bùi Anh Tuấn,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+447,vn-0447,Buông,Bùi Anh Tuấn,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+448,vn-0448,Tháng Năm Không Quên,Bùi Anh Tuấn,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+449,vn-0449,Nỗi Nhớ Vô Hình,Bùi Anh Tuấn,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+450,vn-0450,Chia Cách Bình Yên,Quốc Thiên,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+451,vn-0451,Mong Manh Tình Về,Quốc Thiên,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+452,vn-0452,Yêu Em Rất Nhiều,Hoàng Tôn,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+453,vn-0453,Để Em Rời Xa,Hoàng Tôn,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+454,vn-0454,Em Không Quay Về,Hoàng Tôn & Yanbi,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+455,vn-0455,Đếm Ngày Xa Em,Only C & Lou Hoàng,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+456,vn-0456,Yêu Là Tha Thu,Only C,Nhạc Việt,Nhạc phim / OST,,,2026-12-29T00:00:00+07:00
+457,vn-0457,Anh Đã Quen Với Cô Đơn,Soobin Hoàng Sơn,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+458,vn-0458,Xin Lỗi Anh Quá Phiền,Đông Nhi,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+459,vn-0459,Khóc,Đông Nhi,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+460,vn-0460,Bối Rối,Đông Nhi,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+461,vn-0461,Ngọt Ngào,Đông Nhi,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+462,vn-0462,Cho Em Một Lần Yêu,Đông Nhi,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+463,vn-0463,Ta Là Của Nhau,Đông Nhi & Ông Cao Thắng,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+464,vn-0464,Ngày Hạnh Phúc,Đông Nhi,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+465,vn-0465,Anh Cứ Đi Đi,Hari Won,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+466,vn-0466,Hương Đêm Bay Xa,Hari Won,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+467,vn-0467,Từng Yêu,Phan Duy Anh,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+468,vn-0468,Thế Thái,Hương Ly,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+469,vn-0469,Tướng Quân,Nhật Phong,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+470,vn-0470,Sợ Rằng Em Biết Anh Còn Yêu Em,Juun D,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+471,vn-0471,Mình Anh Nơi Này,Nit ft. Sing,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+472,vn-0472,Kẹo Bông Gòn,H2K,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+473,vn-0473,Rồi Tới Luôn,Nal,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+474,vn-0474,Thương Nhau Tới Bến,Nal,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+475,vn-0475,Sài Gòn Đau Lòng Quá,Hứa Kim Tuyền & Hoàng Duyên,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+476,vn-0476,Ước Mơ Của Mẹ,Hứa Kim Tuyền & Văn Mai Hương,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+477,vn-0477,Một Ngàn Nỗi Đau,Văn Mai Hương,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+478,vn-0478,Mưa Tháng Sáu,Văn Mai Hương,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+479,vn-0479,Cầu Hôn,Văn Mai Hương,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+480,vn-0480,Ngày Chung Đôi,Văn Mai Hương,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+481,vn-0481,Đừng Hỏi Em,Mỹ Tâm,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+482,vn-0482,Người Hãy Quên Em Đi,Mỹ Tâm,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+483,vn-0483,Đúng Cũng Thành Sai,Mỹ Tâm,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+484,vn-0484,Cô Gái Đến Từ Hôm Qua,Vũ Cát Tường,Nhạc Việt,Nhạc phim / OST,,,2026-12-29T00:00:00+07:00
+485,vn-0485,Yêu Xa,Vũ Cát Tường,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+486,vn-0486,Vết Mưa,Vũ Cát Tường,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+487,vn-0487,Mơ,Vũ Cát Tường,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+488,vn-0488,Từng Là,Vũ Cát Tường,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+489,vn-0489,Bốn Chữ Lắm,Trúc Nhân & Trương Thảo Nhi,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+490,vn-0490,Thật Bất Ngờ,Trúc Nhân,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+491,vn-0491,Sáng Mắt Chưa,Trúc Nhân,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+492,vn-0492,Có Không Giữ Mất Đừng Tìm,Trúc Nhân,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+493,vn-0493,Lớn Rồi Còn Khóc Nhè,Trúc Nhân,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+494,vn-0494,Suy Nghĩ Trong Anh,Khắc Việt,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+495,vn-0495,Anh Khác Hay Em Khác,Khắc Việt,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+496,vn-0496,Chỉ Anh Hiểu Em,Khắc Việt,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+497,vn-0497,Người Phải Quên,Khắc Việt,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+498,vn-0498,Đau Để Trưởng Thành,Only C,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+499,vn-0499,Tháng Mấy Em Nhớ Anh,Hà Anh Tuấn,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+500,vn-0500,Màu Nước Mắt,Nguyễn Trần Trung Quân,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+501,vn-0501,Tự Tâm,Nguyễn Trần Trung Quân,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+502,vn-0502,Canh Ba,Nguyễn Trần Trung Quân,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+503,vn-0503,Đau Ở Đây Này,Nal,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+504,vn-0504,Mối Tình Không Tên,Đình Dũng,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+505,vn-0505,Đế Vương,Đình Dũng,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+506,vn-0506,Sao Em Vô Tình,Jack & Liam,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+507,vn-0507,Ngồi Bên Em,Phan Đinh Tùng,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+508,vn-0508,Bởi Vì Anh Yêu Em,Phan Đinh Tùng,Nhạc Việt,Làn Sóng Xanh / 9x-2000s,,,2026-12-29T00:00:00+07:00
+509,vn-0509,Khúc Hát Mừng Sinh Nhật,Phan Đinh Tùng,Nhạc Việt,Nhạc Xuân / Sự kiện,,,2026-12-29T00:00:00+07:00
+510,vn-0510,Con Bướm Xuân,Hồ Quang Hiếu,Nhạc Việt,Nhạc Xuân / Tết,,,2026-12-29T00:00:00+07:00
+511,vn-0511,Không Cảm Xúc,Hồ Quang Hiếu,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+512,vn-0512,Nơi Ấy Con Tìm Về,Hồ Quang Hiếu,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+513,vn-0513,Túp Lều Lý Tưởng,Hồ Quang Hiếu,Nhạc Việt,Bolero / Trữ tình,,,2026-12-29T00:00:00+07:00
+514,vn-0514,Tái Sinh,Tùng Dương,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+515,vn-0515,Cánh Chim Phượng Hoàng,Tùng Dương,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+516,vn-0516,Chiếc Khăn Piêu,Tùng Dương,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+517,vn-0517,Một Vòng Việt Nam,Tùng Dương,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+518,vn-0518,Ngày Mai Người Ta Lấy Chồng,Thành Đạt,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+519,vn-0519,Trời Giấu Trời Mang Đi,AMEE & ViruSs,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+520,vn-0520,Đen Đá Không Đường,AMEE,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+521,vn-0521,Sao Anh Chưa Về Nhà,AMEE,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+522,vn-0522,Hai Mươi Hai,AMEE,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+523,vn-0523,Thủy Triều,Quang Hùng MasterD,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+524,vn-0524,Dễ Đến Dễ Đi,Quang Hùng MasterD,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+525,vn-0525,Mất Kết Nối,Dương Domic,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+526,vn-0526,Tràn Bộ Nhớ,Dương Domic,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+527,vn-0527,Pin Dự Phòng,Dương Domic,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+528,vn-0528,Không Thể Say,HIEUTHUHAI,Nhạc Việt,Rap / Hip-Hop / R&B,,,2026-12-29T00:00:00+07:00
+529,vn-0529,Ngủ Một Mình,HIEUTHUHAI,Nhạc Việt,Rap / Hip-Hop / R&B,,,2026-12-29T00:00:00+07:00
+530,vn-0530,Exit Sign,HIEUTHUHAI,Nhạc Việt,Rap / Hip-Hop / R&B,,,2026-12-29T00:00:00+07:00
+531,vn-0531,Ngáo Ngơ,Anh Trai Say Hi,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+532,vn-0532,Hào Quang,Rhyder & Dương Domic & Pháp Kiều,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+533,vn-0533,Chịu Cách Mình Nói Thua,Rhyder,Nhạc Việt,Rap / Hip-Hop / R&B,,,2026-12-29T00:00:00+07:00
+534,vn-0534,Từng Quen,Wren Evans,Nhạc Việt,Indie / Acoustic,,,2026-12-29T00:00:00+07:00
+535,vn-0535,Thích Em Hơi Nhiều,Wren Evans,Nhạc Việt,Indie / Acoustic,,,2026-12-29T00:00:00+07:00
+536,vn-0536,Phóng Zìn Zìn,tlinh & Low G,Nhạc Việt,Rap / Hip-Hop / R&B,,,2026-12-29T00:00:00+07:00
+537,vn-0537,Nếu Lúc Đó,tlinh,Nhạc Việt,Rap / Hip-Hop / R&B,,,2026-12-29T00:00:00+07:00
+538,vn-0538,Tình Yêu Có Nghĩa Là Gì,tlinh,Nhạc Việt,Rap / Hip-Hop / R&B,,,2026-12-29T00:00:00+07:00
+539,vn-0539,Có Em,Madihu & Low G,Nhạc Việt,Indie / Acoustic,,,2026-12-29T00:00:00+07:00
+540,vn-0540,Vì Anh Đâu Có Biết,Madihu & Vũ.,Nhạc Việt,Indie / Acoustic,,,2026-12-29T00:00:00+07:00
+541,vn-0541,Bước Qua Mùa Cô Đơn,Vũ.,Nhạc Việt,Indie / Acoustic,,,2026-12-29T00:00:00+07:00
+542,vn-0542,Bước Qua Nhau,Vũ.,Nhạc Việt,Indie / Acoustic,,,2026-12-29T00:00:00+07:00
+543,vn-0543,Những Lời Hứa Bỏ Quên,Vũ. & Dear Jane,Nhạc Việt,Indie / Acoustic,,,2026-12-29T00:00:00+07:00
+544,vn-0544,Đông Kiếm Em,Vũ.,Nhạc Việt,Indie / Acoustic,,,2026-12-29T00:00:00+07:00
+545,vn-0545,Chuyện Rằng,Thịnh Suy,Nhạc Việt,Indie / Acoustic,,,2026-12-29T00:00:00+07:00
+546,vn-0546,Một Đêm Say,Thịnh Suy,Nhạc Việt,Indie / Acoustic,,,2026-12-29T00:00:00+07:00
+547,vn-0547,Và Thế Là Hết,Chillies,Nhạc Việt,Indie / Acoustic,,,2026-12-29T00:00:00+07:00
+548,vn-0548,Mascara,Chillies,Nhạc Việt,Indie / Acoustic,,,2026-12-29T00:00:00+07:00
+549,vn-0549,Cứ Chill Thôi,Chillies & Suni Hạ Linh & Rhymastic,Nhạc Việt,Indie / Acoustic,,,2026-12-29T00:00:00+07:00
+550,vn-0550,Vùng Ký Ức,Chillies,Nhạc Việt,Indie / Acoustic,,,2026-12-29T00:00:00+07:00
+551,vn-0551,Đại Lộ Mặt Trời,Chillies,Nhạc Việt,Indie / Acoustic,,,2026-12-29T00:00:00+07:00
+552,vn-0552,Em Đã Lớn Hơn Thế Nhiều,Dick & PC & Tofu,Nhạc Việt,Indie / Acoustic,,,2026-12-29T00:00:00+07:00
+553,vn-0553,Suýt Nữa Thì,Andiez,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+554,vn-0554,1 Phút,Andiez,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+555,vn-0555,Anh Đánh Rơi Người Yêu Này,Andiez & AMEE,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+556,vn-0556,3107,W/n & Duongg & Nâu,Nhạc Việt,Indie / Acoustic,,,2026-12-29T00:00:00+07:00
+557,vn-0557,3107 2,Duongg & Nâu & W/n,Nhạc Việt,Indie / Acoustic,,,2026-12-29T00:00:00+07:00
+558,vn-0558,3107 3,W/n & Duongg & Nâu & titie,Nhạc Việt,Indie / Acoustic,,,2026-12-29T00:00:00+07:00
+559,vn-0559,Id 072019,W/n,Nhạc Việt,Indie / Acoustic,,,2026-12-29T00:00:00+07:00
+560,vn-0560,Đưa Nhau Đi Trốn,Đen Vâu & Linh Cáo,Nhạc Việt,Rap / Hip-Hop / R&B,,,2026-12-29T00:00:00+07:00
+561,vn-0561,Bài Này Chill Phết,Đen Vâu & MIN,Nhạc Việt,Rap / Hip-Hop / R&B,,,2026-12-29T00:00:00+07:00
+562,vn-0562,Đi Về Nhà,Đen Vâu & JustaTee,Nhạc Việt,Nhạc Xuân / Tết,,,2026-12-29T00:00:00+07:00
+563,vn-0563,Mang Tiền Về Cho Mẹ,Đen Vâu & Nguyên Thảo,Nhạc Việt,Nhạc Xuân / Tết,,,2026-12-29T00:00:00+07:00
+564,vn-0564,Trốn Tìm,Đen Vâu & MTV,Nhạc Việt,Rap / Hip-Hop / R&B,,,2026-12-29T00:00:00+07:00
+565,vn-0565,Lối Nhỏ,Đen Vâu & Phương Anh Đào,Nhạc Việt,Rap / Hip-Hop / R&B,,,2026-12-29T00:00:00+07:00
+566,vn-0566,Hai Triệu Năm,Đen Vâu & Biên,Nhạc Việt,Rap / Hip-Hop / R&B,,,2026-12-29T00:00:00+07:00
+567,vn-0567,Nấu Ăn Cho Em,Đen Vâu & PiaLinh,Nhạc Việt,Rap / Hip-Hop / R&B,,,2026-12-29T00:00:00+07:00
+568,vn-0568,Anh Đếch Cần Gì Nhiều Ngoài Em,Đen Vâu & Vũ.,Nhạc Việt,Rap / Hip-Hop / R&B,,,2026-12-29T00:00:00+07:00
+569,vn-0569,Thằng Điên,JustaTee & Phương Ly,Nhạc Việt,Rap / Hip-Hop / R&B,,,2026-12-29T00:00:00+07:00
+570,vn-0570,Đã Lỡ Yêu Em Nhiều,JustaTee,Nhạc Việt,Rap / Hip-Hop / R&B,,,2026-12-29T00:00:00+07:00
+571,vn-0571,Mặt Trời Của Em,Phương Ly & JustaTee,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+572,vn-0572,Missing You,Phương Ly,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+573,vn-0573,Anh Là Ai,Phương Ly,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+574,vn-0574,Từng Ngày Yêu Em,buitruonglinh,Nhạc Việt,Indie / Acoustic,,,2026-12-29T00:00:00+07:00
+575,vn-0575,Đường Tôi Chở Em Về,buitruonglinh,Nhạc Việt,Indie / Acoustic,,,2026-12-29T00:00:00+07:00
+576,vn-0576,Dù Cho Mai Về Sau,buitruonglinh,Nhạc Việt,Indie / Acoustic,,,2026-12-29T00:00:00+07:00
+577,vn-0577,Thằng Hầu,Nhật Phong,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+578,vn-0578,Em Gái Miền Tây,Lâm Hùng,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+579,vn-0579,Kẻ Cắp Gặp Bà Già,Hoàng Thùy Linh,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+580,vn-0580,Rằng Em Mãi Ở Bên,Bích Phương,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+581,vn-0581,Một Nhà,Da LAB,Nhạc Việt,Indie / Acoustic,,,2026-12-29T00:00:00+07:00
+582,vn-0582,Thanh Xuân,Da LAB,Nhạc Việt,Indie / Acoustic,,,2026-12-29T00:00:00+07:00
+583,vn-0583,Gác Lại Âu Lo,Da LAB & Miu Lê,Nhạc Việt,Indie / Acoustic,,,2026-12-29T00:00:00+07:00
+584,vn-0584,Từ Ngày Em Đến,Da LAB,Nhạc Việt,Indie / Acoustic,,,2026-12-29T00:00:00+07:00
+585,vn-0585,Chạy Khỏi Thế Giới Này,Da LAB & Phương Ly,Nhạc Việt,Indie / Acoustic,,,2026-12-29T00:00:00+07:00
+586,vn-0586,Nước Mắt Em Lau Bằng Tình Yêu Mới,Da LAB & Tóc Tiên,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+587,vn-0587,Vì Mẹ Anh Bắt Chia Tay,Miu Lê & Karik,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+588,vn-0588,Anh Không Đòi Quà,Only C & Karik,Nhạc Việt,Rap / Hip-Hop / R&B,,,2026-12-29T00:00:00+07:00
+589,vn-0589,Người Lạ Ơi,Karik & Orange,Nhạc Việt,Rap / Hip-Hop / R&B,,,2026-12-29T00:00:00+07:00
+590,vn-0590,Bạn Đời,Karik & GDucky,Nhạc Việt,Rap / Hip-Hop / R&B,,,2026-12-29T00:00:00+07:00
+591,vn-0591,Bigcityboi,Binz,Nhạc Việt,Rap / Hip-Hop / R&B,,,2026-12-29T00:00:00+07:00
+592,vn-0592,OK,Binz,Nhạc Việt,Rap / Hip-Hop / R&B,,,2026-12-29T00:00:00+07:00
+593,vn-0593,Hit Me Up,Binz,Nhạc Việt,Rap / Hip-Hop / R&B,,,2026-12-29T00:00:00+07:00
+594,vn-0594,Ngày Mai,Tóc Tiên,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+595,vn-0595,Có Ai Thương Em Như Anh,Tóc Tiên,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+596,vn-0596,Em Không Là Duy Nhất,Tóc Tiên,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+597,vn-0597,Giọt Buồn Để Lại,Dương Triệu Vũ,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+598,vn-0598,Anh Sợ Yêu,Anh Tú,Nhạc Việt,Nhạc trẻ 2010-2025,,,2026-12-29T00:00:00+07:00
+599,vn-0599,Chiếc Đèn Ông Sao,Thiếu nhi,Nhạc Việt,Thiếu nhi,,,2026-12-29T00:00:00+07:00
+600,vn-0600,Bụi Phấn,Hợp ca,Nhạc Việt,Quê hương / Học đường,,,2026-12-29T00:00:00+07:00
+601,vn-0601,Mong Ước Kỷ Niệm Xưa,Tam ca 3A,Nhạc Việt,Quê hương / Học đường,,,2026-12-29T00:00:00+07:00
+602,vn-0602,Tình Thơ,Quang Vinh,Nhạc Việt,Quê hương / Học đường,,,2026-12-29T00:00:00+07:00
+603,vn-0603,Phượng Hồng,Bằng Kiều,Nhạc Việt,Quê hương / Học đường,,,2026-12-29T00:00:00+07:00
+604,vn-0604,Áo Trắng Đến Trường,Mỹ Tâm,Nhạc Việt,Quê hương / Học đường,,,2026-12-29T00:00:00+07:00
+605,vn-0605,Đất Nước Trọn Niềm Vui,Tạ Minh Tâm,Nhạc Việt,Cách mạng / Quê hương,,,2026-12-29T00:00:00+07:00
+606,vn-0606,Cô Gái Mở Đường,Cẩm Ly,Nhạc Việt,Cách mạng / Quê hương,,,2026-12-29T00:00:00+07:00
+607,vn-0607,Trường Sơn Đông Trường Sơn Tây,Trung Đức & Thu Hiền,Nhạc Việt,Cách mạng / Quê hương,,,2026-12-29T00:00:00+07:00
+608,vn-0608,Sợi Nhớ Sợi Thương,Thu Hiền,Nhạc Việt,Cách mạng / Quê hương,,,2026-12-29T00:00:00+07:00
+609,vn-0609,Màu Hoa Đỏ,Tùng Dương,Nhạc Việt,Cách mạng / Quê hương,,,2026-12-29T00:00:00+07:00
+610,vn-0610,Gần Lắm Trường Sa,Thu Hiền,Nhạc Việt,Cách mạng / Quê hương,,,2026-12-29T00:00:00+07:00
+611,vn-0611,Tổ Quốc Gọi Tên Mình,Đăng Dương,Nhạc Việt,Cách mạng / Quê hương,,,2026-12-29T00:00:00+07:00
+612,vn-0612,Bài Ca Hy Vọng,Mỹ Linh,Nhạc Việt,Cách mạng / Quê hương,,,2026-12-29T00:00:00+07:00
+613,vn-0613,Huyền Thoại Mẹ,Hồng Nhung,Nhạc Việt,Cách mạng / Quê hương,,,2026-12-29T00:00:00+07:00
+614,vn-0614,Quê Hương,Anh Thơ,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+615,vn-0615,Ở Hai Đầu Nỗi Nhớ,Anh Thơ,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+616,vn-0616,Xa Khơi,Anh Thơ,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+617,vn-0617,Bến Đò Xưa,Anh Thơ,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+618,vn-0618,Khúc Hát Sông Quê,Anh Thơ,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+619,vn-0619,Chiều Quê,Anh Thơ,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+620,vn-0620,Neo Đậu Bến Quê,Anh Thơ,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+621,vn-0621,Đêm Nghe Hát Đò Đưa Nhớ Bác,Anh Thơ,Nhạc Việt,Quê hương / Dân ca,,,2026-12-29T00:00:00+07:00
+622,vn-0622,Làng Tôi,Trung Đức,Nhạc Việt,Cách mạng / Quê hương,,,2026-12-29T00:00:00+07:00
+623,vn-0623,Tiến Quân Ca,Hợp ca,Nhạc Việt,Cách mạng / Quê hương,,,2026-12-29T00:00:00+07:00
+624,vn-0624,Như Có Bác Trong Ngày Vui Đại Thắng,Hợp ca,Nhạc Việt,Cách mạng / Quê hương,,,2026-12-29T00:00:00+07:00
+625,vn-0625,Ngày Tết Quê Em,Cẩm Ly,Nhạc Việt,Nhạc Xuân / Tết,,,2026-12-29T00:00:00+07:00
+626,vn-0626,Tết Đến Rồi,Hiền Thục,Nhạc Việt,Nhạc Xuân / Tết,,,2026-12-29T00:00:00+07:00
+627,vn-0627,Đoản Xuân Ca,Như Quỳnh,Nhạc Việt,Nhạc Xuân / Tết,,,2026-12-29T00:00:00+07:00
+628,vn-0628,Xuân Đã Về,Như Quỳnh,Nhạc Việt,Nhạc Xuân / Tết,,,2026-12-29T00:00:00+07:00
+629,vn-0629,Mùa Xuân Ơi,Mắt Ngọc,Nhạc Việt,Nhạc Xuân / Tết,,,2026-12-29T00:00:00+07:00
+630,vn-0630,Điệp Khúc Mùa Xuân,Hồ Ngọc Hà,Nhạc Việt,Nhạc Xuân / Tết,,,2026-12-29T00:00:00+07:00
+631,vn-0631,Hoa Cỏ Mùa Xuân,Mỹ Tâm,Nhạc Việt,Nhạc Xuân / Tết,,,2026-12-29T00:00:00+07:00
+632,vn-0632,Ly Rượu Mừng,Hợp ca,Nhạc Việt,Nhạc Xuân / Tết,,,2026-12-29T00:00:00+07:00
+633,vn-0633,Chúc Xuân,Đan Trường,Nhạc Việt,Nhạc Xuân / Tết,,,2026-12-29T00:00:00+07:00
+634,vn-0634,Tết Này Con Sẽ Về,Bùi Công Nam,Nhạc Việt,Nhạc Xuân / Tết,,,2026-12-29T00:00:00+07:00
+635,vn-0635,Cái Tết Giàu,Bùi Công Nam,Nhạc Việt,Nhạc Xuân / Tết,,,2026-12-29T00:00:00+07:00
+636,vn-0636,Tết Đong Đầy,KHOA & Kay Trần,Nhạc Việt,Nhạc Xuân / Tết,,,2026-12-29T00:00:00+07:00
+637,vn-0637,Chuyện Cũ Bỏ Qua,Bích Phương,Nhạc Việt,Nhạc Xuân / Tết,,,2026-12-29T00:00:00+07:00
+638,vn-0638,Một Năm Mới Bình An,Sơn Tùng M-TP,Nhạc Việt,Nhạc Xuân / Tết,,,2026-12-29T00:00:00+07:00
