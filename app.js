@@ -1,9 +1,14 @@
 (() => {
   const STORAGE_KEY = "kho_bai_hat_karaoke_v2";
+  const META_KEY = "kho_bai_hat_karaoke_meta_v1";
   const PAGE_SIZE = 100;
+  const LOCAL_APP_VERSION = "1.1.0";
+  const DEFAULT_CATALOG_VERSION = "2026.12.29-1";
+  const GITHUB_REPO = "https://github.com/huynguyenscb/kho-bai-hat-karaoke-cap-nhat";
+  const GITHUB_RAW_BASE = "https://raw.githubusercontent.com/huynguyenscb/kho-bai-hat-karaoke-cap-nhat/main";
 
   let songs = [];
-  let activeCat = "all"; // 'all' | 'vn' | 'foreign_vn'
+  let activeCat = "all"; // 'all' | 'vn' | 'foreign_vn' | 'about'
   let selectedArtist = "";
   let currentPage = 1;
   let activeViewId = null;
@@ -74,6 +79,20 @@
     importModal: $("importModal"),
     importSummary: $("importSummary"),
     btnConfirmImport: $("btnConfirmImport"),
+    catalogWorkspace: $("catalogWorkspace"),
+    aboutPanel: $("aboutPanel"),
+    localAppVersion: $("localAppVersion"),
+    localCatalogVersion: $("localCatalogVersion"),
+    netStatusBadge: $("netStatusBadge"),
+    chkKeepLocalLyrics: $("chkKeepLocalLyrics"),
+    btnCheckUpdate: $("btnCheckUpdate"),
+    btnOpenRelease: $("btnOpenRelease"),
+    updateStatusBox: $("updateStatusBox"),
+    remoteInfoGrid: $("remoteInfoGrid"),
+    remoteAppVer: $("remoteAppVer"),
+    remoteCatVer: $("remoteCatVer"),
+    lastSyncTime: $("lastSyncTime"),
+    remoteNotes: $("remoteNotes"),
     toast: $("toast")
   };
 
@@ -740,6 +759,178 @@
     showToast("Đã cập nhật kho bài hát thành công!");
   }
 
+  // --- Author & GitHub live update ---
+  function loadMeta() {
+    try {
+      const m = JSON.parse(localStorage.getItem(META_KEY) || "{}");
+      return {
+        catalogVersion: m.catalogVersion || DEFAULT_CATALOG_VERSION,
+        lastSyncAt: m.lastSyncAt || ""
+      };
+    } catch {
+      return { catalogVersion: DEFAULT_CATALOG_VERSION, lastSyncAt: "" };
+    }
+  }
+
+  function saveMeta(meta) {
+    try {
+      localStorage.setItem(META_KEY, JSON.stringify(meta));
+    } catch { /* ignore */ }
+    refreshAboutMeta();
+  }
+
+  function refreshAboutMeta() {
+    const meta = loadMeta();
+    if (els.localAppVersion) els.localAppVersion.textContent = `v${LOCAL_APP_VERSION}`;
+    if (els.localCatalogVersion) els.localCatalogVersion.textContent = meta.catalogVersion;
+    if (els.lastSyncTime) {
+      els.lastSyncTime.textContent = meta.lastSyncAt
+        ? new Date(meta.lastSyncAt).toLocaleString("vi-VN")
+        : "Chưa đồng bộ";
+    }
+    const online = navigator.onLine;
+    if (els.netStatusBadge) {
+      els.netStatusBadge.textContent = online ? "Đã kết nối Internet" : "Chưa có Internet";
+      els.netStatusBadge.className = `badge ${online ? "badge-ok" : "badge-warn"}`;
+    }
+  }
+
+  function compareVersions(a, b) {
+    const pa = String(a || "0").replace(/^v/i, "").split(".").map((x) => parseInt(x, 10) || 0);
+    const pb = String(b || "0").replace(/^v/i, "").split(".").map((x) => parseInt(x, 10) || 0);
+    const len = Math.max(pa.length, pb.length);
+    for (let i = 0; i < len; i++) {
+      const d = (pa[i] || 0) - (pb[i] || 0);
+      if (d !== 0) return d;
+    }
+    return 0;
+  }
+
+  function setUpdateStatus(html, tone = "") {
+    els.updateStatusBox.innerHTML = html;
+    els.updateStatusBox.className = `update-status-box${tone ? " " + tone : ""}`;
+  }
+
+  async function checkAndUpdateFromGitHub() {
+    refreshAboutMeta();
+    if (!navigator.onLine) {
+      setUpdateStatus(
+        "Thiết bị hiện <strong>chưa có kết nối Internet</strong>. Vui lòng bật Wi-Fi / mạng rồi bấm lại nút cập nhật.",
+        "warn"
+      );
+      showToast("Cần kết nối Internet để cập nhật từ GitHub.");
+      return;
+    }
+
+    const origLabel = els.btnCheckUpdate.textContent;
+    els.btnCheckUpdate.disabled = true;
+    els.btnCheckUpdate.textContent = "Đang kết nối GitHub...";
+    els.btnOpenRelease.hidden = true;
+    setUpdateStatus("Đang kiểm tra phiên bản mới từ máy chủ GitHub...");
+
+    try {
+      const ts = Date.now();
+      const verResp = await fetch(`${GITHUB_RAW_BASE}/version.json?t=${ts}`, { cache: "no-store" });
+      if (!verResp.ok) {
+        throw new Error(`Không đọc được version.json (HTTP ${verResp.status})`);
+      }
+      const remote = await verResp.json();
+      const remoteVer = String(remote.version || LOCAL_APP_VERSION);
+      const remoteCat = String(remote.catalog_version || "");
+      const hasNewerApp = compareVersions(remoteVer, LOCAL_APP_VERSION) > 0;
+
+      els.remoteInfoGrid.hidden = false;
+      els.remoteAppVer.textContent = `v${remoteVer}`;
+      els.remoteCatVer.textContent = remoteCat || "—";
+      if (remote.release_notes) {
+        els.remoteNotes.textContent = `Ghi chú bản mới: ${remote.release_notes}`;
+        els.remoteNotes.hidden = false;
+      }
+
+      const vnUrl = (remote.data_urls && remote.data_urls.nhac_viet) || `${GITHUB_RAW_BASE}/data/nhac-viet.json`;
+      const fnUrl = (remote.data_urls && remote.data_urls.nhac_ngoai) || `${GITHUB_RAW_BASE}/data/nhac-ngoai-loi-viet.json`;
+
+      setUpdateStatus("Đang tải danh mục Nhạc Việt & Nhạc ngoại lời Việt mới nhất từ GitHub...");
+      const [vnResp, fnResp] = await Promise.all([
+        fetch(`${vnUrl}?t=${ts}`, { cache: "no-store" }),
+        fetch(`${fnUrl}?t=${ts}`, { cache: "no-store" })
+      ]);
+      if (!vnResp.ok || !fnResp.ok) {
+        throw new Error(`Tải danh mục thất bại (HTTP ${vnResp.status} / ${fnResp.status})`);
+      }
+
+      const vnData = await vnResp.json();
+      const fnData = await fnResp.json();
+      if (!Array.isArray(vnData) || !Array.isArray(fnData)) {
+        throw new Error("Dữ liệu trả về từ GitHub không đúng định dạng mảng JSON.");
+      }
+
+      const keepLyrics = Boolean(els.chkKeepLocalLyrics.checked);
+      const localByKey = new Map(songs.map((s) => [makeDupKey(s.ten_bai_hat, s.phan_loai), s]));
+      const merged = [
+        ...vnData.map((s, i) => normalizeSongRecord({ ...s, phan_loai: "vn" }, i + 1)),
+        ...fnData.map((s, i) => normalizeSongRecord({ ...s, phan_loai: "foreign_vn" }, i + 1))
+      ];
+
+      let added = 0;
+      let preservedLyrics = 0;
+      const seenKeys = new Set();
+      for (const item of merged) {
+        const key = makeDupKey(item.ten_bai_hat, item.phan_loai);
+        seenKeys.add(key);
+        const existing = localByKey.get(key);
+        if (!existing) {
+          added++;
+        } else if (keepLyrics && existing.loi_bai_hat.trim() && !item.loi_bai_hat.trim()) {
+          item.loi_bai_hat = existing.loi_bai_hat;
+          preservedLyrics++;
+        }
+      }
+
+      // Keep user-created local songs that are not on GitHub yet
+      let keptLocalOnly = 0;
+      for (const localSong of songs) {
+        const key = makeDupKey(localSong.ten_bai_hat, localSong.phan_loai);
+        if (!seenKeys.has(key)) {
+          merged.push(localSong);
+          keptLocalOnly++;
+        }
+      }
+
+      songs = merged;
+      saveSongs("Đã đồng bộ từ GitHub");
+      saveMeta({
+        catalogVersion: remoteCat || DEFAULT_CATALOG_VERSION,
+        lastSyncAt: new Date().toISOString()
+      });
+      renderStats();
+
+      if (hasNewerApp) {
+        els.btnOpenRelease.href = remote.releases_url || remote.github_repo || GITHUB_REPO;
+        els.btnOpenRelease.hidden = false;
+        setUpdateStatus(
+          `Đã có phiên bản ứng dụng mới <strong>v${escapeHtml(remoteVer)}</strong> (máy đang dùng v${escapeHtml(LOCAL_APP_VERSION)}). Dữ liệu đã được cập nhật (${songs.length} bài; +${added} bài mới, giữ ${preservedLyrics} lời cục bộ, ${keptLocalOnly} bài riêng). Bấm nút <strong>Mở trang tải bản mới trên GitHub</strong> để nâng cấp giao diện.`,
+          "warn"
+        );
+      } else {
+        setUpdateStatus(
+          `Cập nhật thành công! Bạn đang dùng phiên bản ứng dụng mới nhất <strong>v${escapeHtml(LOCAL_APP_VERSION)}</strong> và kho dữ liệu mới nhất <strong>${escapeHtml(remoteCat || DEFAULT_CATALOG_VERSION)}</strong> (${songs.length} bài; +${added} bài mới, giữ ${preservedLyrics} lời cục bộ, ${keptLocalOnly} bài riêng).`,
+          "ok"
+        );
+      }
+      showToast(`Đã đồng bộ ${songs.length} bài hát từ GitHub.`);
+    } catch (err) {
+      setUpdateStatus(
+        `Không thể cập nhật từ GitHub: <strong>${escapeHtml(err.message)}</strong>. Vui lòng kiểm tra kết nối Internet hoặc thử lại sau.`,
+        "err"
+      );
+      showToast("Lỗi kết nối máy chủ GitHub.");
+    } finally {
+      els.btnCheckUpdate.disabled = false;
+      els.btnCheckUpdate.textContent = origLabel;
+    }
+  }
+
   // Events
   document.querySelectorAll(".tab[data-cat]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -748,9 +939,20 @@
       activeCat = btn.dataset.cat;
       selectedArtist = "";
       currentPage = 1;
-      render();
+      const isAbout = activeCat === "about";
+      els.catalogWorkspace.hidden = isAbout;
+      els.aboutPanel.hidden = !isAbout;
+      if (isAbout) {
+        refreshAboutMeta();
+      } else {
+        render();
+      }
     });
   });
+
+  els.btnCheckUpdate.addEventListener("click", checkAndUpdateFromGitHub);
+  window.addEventListener("online", refreshAboutMeta);
+  window.addEventListener("offline", refreshAboutMeta);
 
   els.btnAdd.addEventListener("click", openAddModal);
   els.btnExportVn.addEventListener("click", () => exportCategoryJson("vn", "nhac-viet.json"));
@@ -928,5 +1130,6 @@
   });
 
   songs = loadSongs();
+  refreshAboutMeta();
   render();
 })();
