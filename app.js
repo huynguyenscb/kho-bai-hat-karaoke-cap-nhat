@@ -818,15 +818,15 @@
         "Thiết bị hiện <strong>chưa có kết nối Internet</strong>. Vui lòng bật Wi-Fi / mạng rồi bấm lại nút cập nhật.",
         "warn"
       );
-      showToast("Cần kết nối Internet để cập nhật từ GitHub.");
+      showToast("Cần kết nối Internet để cập nhật ứng dụng.");
       return;
     }
 
     const origLabel = els.btnCheckUpdate.textContent;
     els.btnCheckUpdate.disabled = true;
-    els.btnCheckUpdate.textContent = "Đang kết nối GitHub...";
+    els.btnCheckUpdate.textContent = "Đang kiểm tra cập nhật...";
     els.btnOpenRelease.hidden = true;
-    setUpdateStatus("Đang kiểm tra phiên bản mới từ máy chủ GitHub...");
+    setUpdateStatus("Đang kiểm tra phiên bản mới và đồng bộ dữ liệu...");
 
     try {
       const ts = Date.now();
@@ -850,7 +850,7 @@
       const vnUrl = (remote.data_urls && remote.data_urls.nhac_viet) || `${GITHUB_RAW_BASE}/data/nhac-viet.json`;
       const fnUrl = (remote.data_urls && remote.data_urls.nhac_ngoai) || `${GITHUB_RAW_BASE}/data/nhac-ngoai-loi-viet.json`;
 
-      setUpdateStatus("Đang tải danh mục Nhạc Việt & Nhạc ngoại lời Việt mới nhất từ GitHub...");
+      setUpdateStatus("Đang tải danh mục Nhạc Việt & Nhạc ngoại lời Việt mới nhất...");
       const [vnResp, fnResp] = await Promise.all([
         fetch(`${vnUrl}?t=${ts}`, { cache: "no-store" }),
         fetch(`${fnUrl}?t=${ts}`, { cache: "no-store" })
@@ -862,7 +862,7 @@
       const vnData = await vnResp.json();
       const fnData = await fnResp.json();
       if (!Array.isArray(vnData) || !Array.isArray(fnData)) {
-        throw new Error("Dữ liệu trả về từ GitHub không đúng định dạng mảng JSON.");
+        throw new Error("Dữ liệu trả về không đúng định dạng mảng JSON.");
       }
 
       const keepLyrics = Boolean(els.chkKeepLocalLyrics.checked);
@@ -898,7 +898,7 @@
       }
 
       songs = merged;
-      saveSongs("Đã đồng bộ từ GitHub");
+      saveSongs("Đã đồng bộ trực tuyến");
       saveMeta({
         catalogVersion: remoteCat || DEFAULT_CATALOG_VERSION,
         lastSyncAt: new Date().toISOString()
@@ -909,7 +909,7 @@
         els.btnOpenRelease.href = remote.releases_url || remote.github_repo || GITHUB_REPO;
         els.btnOpenRelease.hidden = false;
         setUpdateStatus(
-          `Đã có phiên bản ứng dụng mới <strong>v${escapeHtml(remoteVer)}</strong> (máy đang dùng v${escapeHtml(LOCAL_APP_VERSION)}). Dữ liệu đã được cập nhật (${songs.length} bài; +${added} bài mới, giữ ${preservedLyrics} lời cục bộ, ${keptLocalOnly} bài riêng). Bấm nút <strong>Mở trang tải bản mới trên GitHub</strong> để nâng cấp giao diện.`,
+          `Đã có phiên bản ứng dụng mới <strong>v${escapeHtml(remoteVer)}</strong> (máy đang dùng v${escapeHtml(LOCAL_APP_VERSION)}). Dữ liệu đã được cập nhật (${songs.length} bài; +${added} bài mới, giữ ${preservedLyrics} lời cục bộ, ${keptLocalOnly} bài riêng). Bấm nút <strong>Tải phiên bản mới</strong> để nâng cấp giao diện.`,
           "warn"
         );
       } else {
@@ -918,13 +918,13 @@
           "ok"
         );
       }
-      showToast(`Đã đồng bộ ${songs.length} bài hát từ GitHub.`);
+      showToast(`Đã đồng bộ ${songs.length} bài hát.`);
     } catch (err) {
       setUpdateStatus(
-        `Không thể cập nhật từ GitHub: <strong>${escapeHtml(err.message)}</strong>. Vui lòng kiểm tra kết nối Internet hoặc thử lại sau.`,
+        `Không thể cập nhật: <strong>${escapeHtml(err.message)}</strong>. Vui lòng kiểm tra kết nối Internet hoặc thử lại sau.`,
         "err"
       );
-      showToast("Lỗi kết nối máy chủ GitHub.");
+      showToast("Không thể kết nối máy chủ cập nhật.");
     } finally {
       els.btnCheckUpdate.disabled = false;
       els.btnCheckUpdate.textContent = origLabel;
