@@ -1,51 +1,72 @@
 (() => {
-  const STORAGE_KEY = "kho_bai_hat_karaoke_v1";
-  const MIN_FULL_LYRICS_WORDS = 8;
+  const STORAGE_KEY = "kho_bai_hat_karaoke_v2";
+  const PAGE_SIZE = 100;
 
   let songs = [];
+  let activeCat = "all"; // 'all' | 'vn' | 'foreign_vn'
   let selectedArtist = "";
+  let currentPage = 1;
   let activeViewId = null;
   let pendingImport = null;
 
   const $ = (id) => document.getElementById(id);
 
   const els = {
+    tabCountAll: $("tabCountAll"),
+    tabCountVn: $("tabCountVn"),
+    tabCountFn: $("tabCountFn"),
     statTotal: $("statTotal"),
+    statSplitHint: $("statSplitHint"),
     statArtists: $("statArtists"),
     statTopArtistHint: $("statTopArtistHint"),
     statWithLyrics: $("statWithLyrics"),
     statMissingLyrics: $("statMissingLyrics"),
     lyricsProgress: $("lyricsProgress"),
     statLyricsPercent: $("statLyricsPercent"),
+    cardMissing: $("cardMissing"),
     topArtists: $("topArtists"),
     btnClearArtist: $("btnClearArtist"),
     searchInput: $("searchInput"),
+    filterGenre: $("filterGenre"),
     filterLyrics: $("filterLyrics"),
     sortBy: $("sortBy"),
     btnAdd: $("btnAdd"),
     fileImport: $("fileImport"),
-    btnExportJson: $("btnExportJson"),
+    btnExportVn: $("btnExportVn"),
+    btnExportFn: $("btnExportFn"),
     btnExportCsv: $("btnExportCsv"),
+    btnExportVkara: $("btnExportVkara"),
     btnResetDemo: $("btnResetDemo"),
     resultCount: $("resultCount"),
     saveStatus: $("saveStatus"),
     tableBody: $("songTableBody"),
     emptyState: $("emptyState"),
+    pagination: $("pagination"),
+    btnPrevPage: $("btnPrevPage"),
+    btnNextPage: $("btnNextPage"),
+    pageInfo: $("pageInfo"),
     editModal: $("editModal"),
     editModalTitle: $("editModalTitle"),
     songForm: $("songForm"),
     fieldId: $("fieldId"),
     fieldStt: $("fieldStt"),
+    fieldCategory: $("fieldCategory"),
     fieldTitle: $("fieldTitle"),
     fieldArtist: $("fieldArtist"),
+    fieldGenre: $("fieldGenre"),
+    fieldOriginalTitle: $("fieldOriginalTitle"),
+    groupOriginalTitle: $("groupOriginalTitle"),
     fieldLyrics: $("fieldLyrics"),
     artistSuggestions: $("artistSuggestions"),
+    genreSuggestions: $("genreSuggestions"),
     lyricsCounter: $("lyricsCounter"),
     dupWarning: $("dupWarning"),
     viewModal: $("viewModal"),
     viewStt: $("viewStt"),
+    viewCatBadge: $("viewCatBadge"),
     viewModalTitle: $("viewModalTitle"),
     viewArtist: $("viewArtist"),
+    viewOrigin: $("viewOrigin"),
     viewLyrics: $("viewLyrics"),
     viewMeta: $("viewMeta"),
     btnCopyLyrics: $("btnCopyLyrics"),
@@ -56,9 +77,8 @@
     toast: $("toast")
   };
 
-  function generateId() {
-    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
-    return "song_" + Date.now() + "_" + Math.random().toString(36).slice(2, 9);
+  function generateUid(prefix = "song") {
+    return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
   }
 
   function normalizeText(value) {
@@ -72,8 +92,21 @@
       .trim();
   }
 
-  function makeDupKey(title, artist) {
-    return `${normalizeText(title)}__${normalizeText(artist)}`;
+  function normalizeCategory(rawCat, fileHint = "") {
+    const c = normalizeText(rawCat);
+    if (c === "foreign_vn" || c === "foreign" || c.includes("ngoai")) return "foreign_vn";
+    if (c === "vn" || c.includes("viet")) return "vn";
+    const f = normalizeText(fileHint);
+    if (f.includes("ngoai") || f.includes("foreign")) return "foreign_vn";
+    return "vn";
+  }
+
+  function catLabel(cat) {
+    return cat === "foreign_vn" ? "Nhạc ngoại lời Việt" : "Nhạc Việt";
+  }
+
+  function makeDupKey(title, cat) {
+    return `${cat}__${normalizeText(title)}`;
   }
 
   function countLyricsStats(lyrics) {
@@ -84,9 +117,8 @@
     return { lines, words, chars: clean.length };
   }
 
-  function hasFullLyrics(song) {
-    const { words } = countLyricsStats(song.loi_bai_hat);
-    return words >= MIN_FULL_LYRICS_WORDS;
+  function hasAnyLyrics(song) {
+    return countLyricsStats(song.loi_bai_hat).words > 0;
   }
 
   function escapeHtml(value) {
@@ -98,46 +130,54 @@
       .replace(/'/g, "&#039;");
   }
 
-  function formatDate(iso) {
-    if (!iso) return "";
-    const d = new Date(iso);
-    if (Number.isNaN(d.getTime())) return "";
-    return d.toLocaleString("vi-VN", {
-      day: "2-digit",
-      month: "2-digit",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit"
-    });
-  }
-
   function showToast(message) {
     els.toast.textContent = message;
     els.toast.hidden = false;
     clearTimeout(showToast._t);
     showToast._t = setTimeout(() => {
       els.toast.hidden = true;
-    }, 2800);
+    }, 3000);
   }
 
-  function normalizeSongRecord(raw, fallbackStt) {
+  function normalizeSongRecord(raw, fallbackStt, fileHint = "") {
+    const cat = normalizeCategory(raw.phan_loai ?? raw.category ?? raw["Phân loại"], fileHint);
     const sttNum = Number(
       raw.stt ?? raw.STT ?? raw["Số thứ tự"] ?? raw["so_thu_tu"] ?? raw.index ?? fallbackStt
     );
+    const artistVal = Array.isArray(raw.artists)
+      ? raw.artists.join(" & ")
+      : String(
+          raw.ca_si ?? raw.artist ?? raw["Ca sĩ được ưa chuộng nhất"] ?? raw["Ca sĩ"] ?? raw.singer ?? ""
+        ).trim();
+    const lyricsVal = Array.isArray(raw.lyricCues)
+      ? raw.lyricCues.join("\n")
+      : String(
+          raw.loi_bai_hat ?? raw.lyrics ?? raw["Lời bài hát đầy đủ"] ?? raw["Lời bài hát"] ?? ""
+        ).replace(/\r\n/g, "\n");
+    const stt = Number.isFinite(sttNum) && sttNum > 0 ? Math.floor(sttNum) : fallbackStt;
+    const prefix = cat === "foreign_vn" ? "fn" : "vn";
     return {
-      id: raw.id || generateId(),
-      stt: Number.isFinite(sttNum) && sttNum > 0 ? Math.floor(sttNum) : fallbackStt,
-      ten_bai_hat: String(
-        raw.ten_bai_hat ?? raw.title ?? raw["Tên bài hát"] ?? raw.name ?? ""
+      id: raw.id || `${prefix}-${String(stt).padStart(4, "0")}`,
+      stt,
+      ten_bai_hat: String(raw.ten_bai_hat ?? raw.title ?? raw["Tên bài hát"] ?? raw.name ?? "").trim(),
+      ca_si: artistVal,
+      phan_loai: cat,
+      the_loai: String(raw.the_loai ?? raw.genre ?? raw["Thể loại"] ?? "").trim(),
+      ten_goc: String(
+        raw.ten_goc ?? raw.originalTitle ?? raw["Nguồn gốc / Tên gốc"] ?? raw["Tên gốc"] ?? ""
       ).trim(),
-      ca_si: String(
-        raw.ca_si ?? raw.artist ?? raw["Ca sĩ được ưa chuộng nhất"] ?? raw["Ca sĩ"] ?? raw.singer ?? ""
-      ).trim(),
-      loi_bai_hat: String(
-        raw.loi_bai_hat ?? raw.lyrics ?? raw["Lời bài hát đầy đủ"] ?? raw["Lời bài hát"] ?? ""
-      ).replace(/\r\n/g, "\n"),
+      loi_bai_hat: lyricsVal,
       updated_at: raw.updated_at || raw.updatedAt || new Date().toISOString()
     };
+  }
+
+  function loadDefaultSeed() {
+    const vn = Array.isArray(window.NHAC_VIET_SONGS) ? window.NHAC_VIET_SONGS : [];
+    const fn = Array.isArray(window.NHAC_NGOAI_SONGS) ? window.NHAC_NGOAI_SONGS : [];
+    return [
+      ...vn.map((s, i) => normalizeSongRecord({ ...s, phan_loai: "vn" }, i + 1)),
+      ...fn.map((s, i) => normalizeSongRecord({ ...s, phan_loai: "foreign_vn" }, i + 1))
+    ];
   }
 
   function loadSongs() {
@@ -145,15 +185,14 @@
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) {
+        if (Array.isArray(parsed) && parsed.length > 0) {
           return parsed.map((item, i) => normalizeSongRecord(item, i + 1));
         }
       }
     } catch (err) {
       console.warn("Không đọc được localStorage:", err);
     }
-    const seed = Array.isArray(window.INITIAL_KARAOKE_SONGS) ? window.INITIAL_KARAOKE_SONGS : [];
-    return seed.map((item, i) => normalizeSongRecord(item, i + 1));
+    return loadDefaultSeed();
   }
 
   function saveSongs(statusText = "Đã tự động lưu cục bộ") {
@@ -164,34 +203,68 @@
         minute: "2-digit",
         second: "2-digit"
       })}`;
-    } catch (err) {
-      els.saveStatus.textContent = "Lỗi lưu localStorage (dung lượng đầy?)";
-      showToast("Không thể lưu cục bộ: dữ liệu quá lớn.");
+    } catch {
+      els.saveStatus.textContent = "Cảnh báo: bộ nhớ trình duyệt đầy, hãy Xuất JSON!";
+      showToast("Không lưu được localStorage — hãy bấm Xuất JSON để sao lưu.");
     }
   }
 
-  function getNextStt() {
-    const maxStt = songs.reduce((max, s) => (s.stt > max ? s.stt : max), 0);
-    return maxStt + 1;
+  function getNextSttForCat(cat) {
+    return songs
+      .filter((s) => s.phan_loai === cat)
+      .reduce((max, s) => (s.stt > max ? s.stt : max), 0) + 1;
   }
 
-  function updateArtistDatalist() {
-    const unique = [...new Set(songs.map((s) => s.ca_si).filter(Boolean))].sort((a, b) =>
+  function getScopedByTab() {
+    if (activeCat === "all") return songs;
+    return songs.filter((s) => s.phan_loai === activeCat);
+  }
+
+  function updateDatalistsAndGenres() {
+    const scoped = getScopedByTab();
+    const artists = [...new Set(songs.map((s) => s.ca_si).filter(Boolean))].sort((a, b) =>
       a.localeCompare(b, "vi")
     );
-    els.artistSuggestions.innerHTML = unique
-      .map((name) => `<option value="${escapeHtml(name)}"></option>`)
+    els.artistSuggestions.innerHTML = artists
+      .map((a) => `<option value="${escapeHtml(a)}"></option>`)
       .join("");
+
+    const allGenres = [...new Set(songs.map((s) => s.the_loai).filter(Boolean))].sort((a, b) =>
+      a.localeCompare(b, "vi")
+    );
+    els.genreSuggestions.innerHTML = allGenres
+      .map((g) => `<option value="${escapeHtml(g)}"></option>`)
+      .join("");
+
+    const currentGenre = els.filterGenre.value;
+    const tabGenres = [...new Set(scoped.map((s) => s.the_loai).filter(Boolean))].sort((a, b) =>
+      a.localeCompare(b, "vi")
+    );
+    els.filterGenre.innerHTML =
+      `<option value="all">Tất cả thể loại (${tabGenres.length})</option>` +
+      tabGenres.map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join("");
+    if (currentGenre && tabGenres.includes(currentGenre)) {
+      els.filterGenre.value = currentGenre;
+    } else {
+      els.filterGenre.value = "all";
+    }
   }
 
   function renderStats() {
-    const total = songs.length;
-    const withLyrics = songs.filter(hasFullLyrics).length;
+    const vnCount = songs.filter((s) => s.phan_loai === "vn").length;
+    const fnCount = songs.filter((s) => s.phan_loai === "foreign_vn").length;
+    els.tabCountAll.textContent = songs.length.toLocaleString("vi-VN");
+    els.tabCountVn.textContent = vnCount.toLocaleString("vi-VN");
+    els.tabCountFn.textContent = fnCount.toLocaleString("vi-VN");
+
+    const scoped = getScopedByTab();
+    const total = scoped.length;
+    const withLyrics = scoped.filter(hasAnyLyrics).length;
     const missing = total - withLyrics;
     const pct = total ? Math.round((withLyrics / total) * 100) : 0;
 
     const artistCounts = new Map();
-    for (const s of songs) {
+    for (const s of scoped) {
       const name = s.ca_si || "Chưa rõ ca sĩ";
       artistCounts.set(name, (artistCounts.get(name) || 0) + 1);
     }
@@ -200,6 +273,10 @@
     );
 
     els.statTotal.textContent = total.toLocaleString("vi-VN");
+    els.statSplitHint.textContent =
+      activeCat === "all"
+        ? `${vnCount.toLocaleString("vi-VN")} Nhạc Việt · ${fnCount.toLocaleString("vi-VN")} Nhạc ngoại lời Việt`
+        : catLabel(activeCat);
     els.statArtists.textContent = artistCounts.size.toLocaleString("vi-VN");
     els.statTopArtistHint.textContent = sortedArtists.length
       ? `Nhiều nhất: ${sortedArtists[0][0]} (${sortedArtists[0][1]} bài)`
@@ -207,47 +284,50 @@
     els.statWithLyrics.textContent = withLyrics.toLocaleString("vi-VN");
     els.statMissingLyrics.textContent = missing.toLocaleString("vi-VN");
     els.lyricsProgress.style.width = `${pct}%`;
-    els.statLyricsPercent.textContent = `${pct}% hoàn thiện lời`;
+    els.statLyricsPercent.textContent = `${pct}% đã có lời / gợi ý`;
 
-    if (sortedArtists.length === 0) {
-      els.topArtists.innerHTML = `<span class="stat-hint">Chưa có ca sĩ nào trong kho.</span>`;
-    } else {
-      els.topArtists.innerHTML = sortedArtists
-        .slice(0, 12)
-        .map(([name, count]) => {
-          const isActive = selectedArtist === name;
-          return `
-            <button type="button" class="chip ${isActive ? "active" : ""}" data-artist="${escapeHtml(name)}">
-              <span>${escapeHtml(name)}</span>
-              <span class="chip-count">${count}</span>
-            </button>
-          `;
-        })
-        .join("");
-    }
+    els.topArtists.innerHTML = sortedArtists.length
+      ? sortedArtists
+          .slice(0, 14)
+          .map(([name, count]) => {
+            const isActive = selectedArtist === name;
+            return `
+              <button type="button" class="chip ${isActive ? "active" : ""}" data-artist="${escapeHtml(name)}">
+                <span>${escapeHtml(name)}</span>
+                <span class="chip-count">${count}</span>
+              </button>
+            `;
+          })
+          .join("")
+      : `<span class="stat-hint">Chưa có ca sĩ nào.</span>`;
+
     els.btnClearArtist.hidden = !selectedArtist;
-    updateArtistDatalist();
+    updateDatalistsAndGenres();
   }
 
   function getFilteredSongs() {
     const q = normalizeText(els.searchInput.value);
+    const genre = els.filterGenre.value;
     const lyricsMode = els.filterLyrics.value;
     const sortMode = els.sortBy.value;
 
-    const filtered = songs.filter((song) => {
+    const list = getScopedByTab().filter((song) => {
       if (selectedArtist && (song.ca_si || "Chưa rõ ca sĩ") !== selectedArtist) return false;
-      const full = hasFullLyrics(song);
-      if (lyricsMode === "has" && !full) return false;
-      if (lyricsMode === "missing" && full) return false;
+      if (genre !== "all" && song.the_loai !== genre) return false;
+      const has = hasAnyLyrics(song);
+      if (lyricsMode === "has" && !has) return false;
+      if (lyricsMode === "missing" && has) return false;
       if (!q) return true;
-      const haystack = normalizeText(`${song.stt} ${song.ten_bai_hat} ${song.ca_si} ${song.loi_bai_hat}`);
-      return haystack.includes(q);
+      const hay = normalizeText(
+        `${song.stt} ${song.id} ${song.ten_bai_hat} ${song.ten_goc} ${song.ca_si} ${song.the_loai} ${song.loi_bai_hat}`
+      );
+      return hay.includes(q);
     });
 
-    filtered.sort((a, b) => {
+    list.sort((a, b) => {
       switch (sortMode) {
         case "stt_desc":
-          return b.stt - a.stt;
+          return b.stt - a.stt || a.phan_loai.localeCompare(b.phan_loai);
         case "title_asc":
           return a.ten_bai_hat.localeCompare(b.ten_bai_hat, "vi");
         case "artist_asc":
@@ -256,49 +336,85 @@
           return new Date(b.updated_at || 0) - new Date(a.updated_at || 0);
         case "stt_asc":
         default:
+          if (activeCat === "all" && a.phan_loai !== b.phan_loai) {
+            return a.phan_loai === "vn" ? -1 : 1;
+          }
           return a.stt - b.stt;
       }
     });
 
-    return filtered;
+    return list;
   }
 
   function renderTable() {
-    const list = getFilteredSongs();
-    els.resultCount.textContent = `Hiển thị ${list.length.toLocaleString("vi-VN")} / ${songs.length.toLocaleString("vi-VN")} bài hát${
-      selectedArtist ? ` • Lọc ca sĩ: ${selectedArtist}` : ""
+    const filtered = getFilteredSongs();
+    const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+    if (currentPage > totalPages) currentPage = totalPages;
+    if (currentPage < 1) currentPage = 1;
+
+    const start = (currentPage - 1) * PAGE_SIZE;
+    const pageRows = filtered.slice(start, start + PAGE_SIZE);
+
+    els.resultCount.textContent = `Hiển thị ${pageRows.length ? start + 1 : 0}–${
+      start + pageRows.length
+    } / ${filtered.length.toLocaleString("vi-VN")} bài phù hợp${
+      selectedArtist ? ` • Ca sĩ: ${selectedArtist}` : ""
     }`;
 
-    if (list.length === 0) {
+    if (filtered.length === 0) {
       els.tableBody.innerHTML = "";
       els.emptyState.hidden = false;
+      els.pagination.hidden = true;
       return;
     }
 
     els.emptyState.hidden = true;
-    els.tableBody.innerHTML = list
+    els.pagination.hidden = totalPages <= 1;
+    els.pageInfo.textContent = `Trang ${currentPage} / ${totalPages} (${filtered.length.toLocaleString("vi-VN")} bài)`;
+    els.btnPrevPage.disabled = currentPage <= 1;
+    els.btnNextPage.disabled = currentPage >= totalPages;
+
+    els.tableBody.innerHTML = pageRows
       .map((song) => {
         const { lines, words } = countLyricsStats(song.loi_bai_hat);
-        const full = hasFullLyrics(song);
-        const preview = song.loi_bai_hat.trim()
+        const has = words > 0;
+        const preview = has
           ? escapeHtml(song.loi_bai_hat.trim())
-          : `<em style="color: var(--text-muted)">Chưa nhập lời bài hát</em>`;
+          : `<em style="color: var(--text-muted)">Chưa nhập lời / câu gợi ý tìm kiếm</em>`;
+        const isFn = song.phan_loai === "foreign_vn";
 
         return `
           <tr data-id="${escapeHtml(song.id)}">
-            <td class="col-stt"><span class="stt-pill">${song.stt}</span></td>
+            <td class="col-stt">
+              <span class="stt-pill">${song.stt}</span>
+              <span class="song-id">${escapeHtml(song.id)}</span>
+            </td>
             <td class="col-title">
               <span class="song-title">${escapeHtml(song.ten_bai_hat)}</span>
-              <span class="song-date">Cập nhật: ${escapeHtml(formatDate(song.updated_at))}</span>
+              ${
+                song.ten_goc
+                  ? `<span class="song-origin">${escapeHtml(song.ten_goc)}</span>`
+                  : ""
+              }
+              <div class="song-meta-row">
+                <span class="badge ${isFn ? "badge-fn" : "badge-vn"}">${
+                  isFn ? "Nhạc ngoại" : "Nhạc Việt"
+                }</span>
+                ${
+                  song.the_loai
+                    ? `<span class="badge badge-genre">${escapeHtml(song.the_loai)}</span>`
+                    : ""
+                }
+              </div>
             </td>
             <td class="col-artist">${escapeHtml(song.ca_si)}</td>
             <td class="col-lyrics">
               <div class="lyrics-preview">${preview}</div>
               <div class="lyrics-badges">
-                <span class="badge ${full ? "badge-ok" : "badge-warn"}">
-                  ${full ? "Đủ lời" : words === 0 ? "Chưa có lời" : "Lời ngắn"}
+                <span class="badge ${has ? "badge-ok" : "badge-warn"}">
+                  ${has ? "Đã có lời" : "Chưa có lời"}
                 </span>
-                <span class="counter">${lines} dòng · ${words} từ</span>
+                ${has ? `<span class="counter">${lines} dòng · ${words} từ</span>` : ""}
               </div>
             </td>
             <td class="col-actions">
@@ -319,31 +435,30 @@
     renderTable();
   }
 
-  function openModal(id) {
-    $(id).hidden = false;
-  }
-
-  function closeModal(id) {
-    $(id).hidden = true;
-  }
+  function openModal(id) { $(id).hidden = false; }
+  function closeModal(id) { $(id).hidden = true; }
 
   function updateLyricsCounter() {
     const { lines, words } = countLyricsStats(els.fieldLyrics.value);
     els.lyricsCounter.textContent = `${lines} dòng · ${words} từ`;
   }
 
+  function toggleOriginalField() {
+    els.groupOriginalTitle.hidden = els.fieldCategory.value !== "foreign_vn";
+  }
+
   function checkDuplicateWarning() {
     const currentId = els.fieldId.value;
     const title = els.fieldTitle.value.trim();
-    const artist = els.fieldArtist.value.trim();
-    if (!title || !artist) {
+    const cat = els.fieldCategory.value;
+    if (!title) {
       els.dupWarning.hidden = true;
       return;
     }
-    const key = makeDupKey(title, artist);
-    const dup = songs.find((s) => s.id !== currentId && makeDupKey(s.ten_bai_hat, s.ca_si) === key);
+    const key = makeDupKey(title, cat);
+    const dup = songs.find((s) => s.id !== currentId && makeDupKey(s.ten_bai_hat, s.phan_loai) === key);
     if (dup) {
-      els.dupWarning.textContent = `Cảnh báo trùng lặp: đã có bài "${dup.ten_bai_hat}" - ${dup.ca_si} (STT #${dup.stt}).`;
+      els.dupWarning.textContent = `Cảnh báo trùng lặp: đã có "${dup.ten_bai_hat}" - ${dup.ca_si} (${catLabel(dup.phan_loai)}, STT #${dup.stt}).`;
       els.dupWarning.hidden = false;
     } else {
       els.dupWarning.hidden = true;
@@ -351,13 +466,18 @@
   }
 
   function openAddModal() {
+    const defaultCat = activeCat === "foreign_vn" ? "foreign_vn" : "vn";
     els.editModalTitle.textContent = "Thêm bài hát mới";
     els.fieldId.value = "";
-    els.fieldStt.value = getNextStt();
+    els.fieldCategory.value = defaultCat;
+    els.fieldStt.value = getNextSttForCat(defaultCat);
     els.fieldTitle.value = "";
     els.fieldArtist.value = selectedArtist || "";
+    els.fieldGenre.value = els.filterGenre.value !== "all" ? els.filterGenre.value : "";
+    els.fieldOriginalTitle.value = "";
     els.fieldLyrics.value = "";
     els.dupWarning.hidden = true;
+    toggleOriginalField();
     updateLyricsCounter();
     openModal("editModal");
     els.fieldTitle.focus();
@@ -366,13 +486,16 @@
   function openEditModal(id) {
     const song = songs.find((s) => s.id === id);
     if (!song) return;
-    els.editModalTitle.textContent = `Sửa bài hát (STT #${song.stt})`;
+    els.editModalTitle.textContent = `Sửa bài hát (${song.id})`;
     els.fieldId.value = song.id;
+    els.fieldCategory.value = song.phan_loai;
     els.fieldStt.value = song.stt;
     els.fieldTitle.value = song.ten_bai_hat;
     els.fieldArtist.value = song.ca_si;
-    els.fieldLyrics.value = song.loi_bai_hat;
-    els.dupWarning.hidden = true;
+    els.fieldGenre.value = song.the_loai || "";
+    els.fieldOriginalTitle.value = song.ten_goc || "";
+    els.fieldLyrics.value = song.loi_bai_hat || "";
+    toggleOriginalField();
     updateLyricsCounter();
     checkDuplicateWarning();
     openModal("editModal");
@@ -384,10 +507,19 @@
     if (!song) return;
     activeViewId = id;
     const { lines, words, chars } = countLyricsStats(song.loi_bai_hat);
-    els.viewStt.textContent = `STT #${song.stt}`;
+    const isFn = song.phan_loai === "foreign_vn";
+    els.viewStt.textContent = `STT #${song.stt} • ${song.id}`;
+    els.viewCatBadge.textContent = catLabel(song.phan_loai);
+    els.viewCatBadge.className = `badge ${isFn ? "badge-fn" : "badge-vn"}`;
     els.viewModalTitle.textContent = song.ten_bai_hat;
-    els.viewArtist.textContent = `Ca sĩ được ưa chuộng nhất: ${song.ca_si}`;
-    els.viewLyrics.textContent = song.loi_bai_hat.trim() || "(Chưa có lời bài hát)";
+    els.viewArtist.textContent = `Ca sĩ được ưa chuộng nhất: ${song.ca_si}${song.the_loai ? ` • ${song.the_loai}` : ""}`;
+    if (song.ten_goc) {
+      els.viewOrigin.textContent = `Nguồn gốc / Tên gốc: ${song.ten_goc}`;
+      els.viewOrigin.hidden = false;
+    } else {
+      els.viewOrigin.hidden = true;
+    }
+    els.viewLyrics.textContent = song.loi_bai_hat.trim() || "(Chưa có lời bài hát / câu gợi ý — bấm \"Sửa bài này\" để thêm)";
     els.viewMeta.textContent = `${lines} dòng · ${words} từ · ${chars} ký tự`;
     openModal("viewModal");
   }
@@ -404,105 +536,125 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  function getExportPayload() {
-    const ordered = [...songs].sort((a, b) => a.stt - b.stt);
-    return ordered.map((s) => ({
-      stt: s.stt,
-      ten_bai_hat: s.ten_bai_hat,
-      ca_si: s.ca_si,
-      loi_bai_hat: s.loi_bai_hat,
-      updated_at: s.updated_at
-    }));
+  function exportCategoryJson(cat, filename) {
+    const list = songs
+      .filter((s) => s.phan_loai === cat)
+      .sort((a, b) => a.stt - b.stt)
+      .map((s) => ({
+        stt: s.stt,
+        id: s.id,
+        ten_bai_hat: s.ten_bai_hat,
+        ca_si: s.ca_si,
+        phan_loai: s.phan_loai,
+        the_loai: s.the_loai,
+        ten_goc: s.ten_goc,
+        loi_bai_hat: s.loi_bai_hat,
+        updated_at: s.updated_at
+      }));
+    downloadBlob(JSON.stringify(list, null, 2), filename, "application/json;charset=utf-8");
+    showToast(`Đã xuất ${list.length} bài ${catLabel(cat)} ra ${filename}.`);
   }
 
-  function exportJson() {
-    const data = getExportPayload();
-    const stamp = new Date().toISOString().slice(0, 10);
-    downloadBlob(
-      JSON.stringify(data, null, 2),
-      `kho-bai-hat-karaoke-${stamp}.json`,
-      "application/json;charset=utf-8"
-    );
-    showToast(`Đã xuất ${data.length} bài hát ra tệp JSON.`);
+  function exportVkaraJson() {
+    const list = getFilteredSongs().map((s) => {
+      const artists = s.ca_si
+        .split(/\s*(?:&|,|\/|\bft\.?|\bfeat\.?)\s*/i)
+        .map((x) => x.trim())
+        .filter(Boolean);
+      const cues = s.loi_bai_hat
+        .split(/\r?\n/)
+        .map((x) => x.trim())
+        .filter(Boolean)
+        .slice(0, 6);
+      const rec = {
+        id: s.id,
+        title: s.ten_bai_hat,
+        artists: artists.length ? artists : [s.ca_si],
+        category: s.phan_loai,
+        lyricCues: cues,
+        updatedAt: s.updated_at || new Date().toISOString()
+      };
+      if (s.ten_goc) rec.originalTitle = s.ten_goc;
+      return rec;
+    });
+    const suffix = activeCat === "all" ? "all" : activeCat;
+    const filename = `vkara-songs-${suffix}.json`;
+    downloadBlob(JSON.stringify(list, null, 2), filename, "application/json;charset=utf-8");
+    showToast(`Đã xuất ${list.length} bài đúng schema vkara (${filename}).`);
   }
 
   function csvEscape(value) {
     const str = String(value ?? "").replace(/\r?\n/g, "\r\n");
-    if (/[",\r\n]/.test(str)) {
-      return `"${str.replace(/"/g, '""')}"`;
-    }
-    return str;
+    return /[",\r\n]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
   }
 
   function exportCsv() {
-    const data = getExportPayload();
+    const list = getFilteredSongs();
     const header = [
       "STT",
+      "ID",
       "Tên bài hát",
       "Ca sĩ được ưa chuộng nhất",
+      "Phân loại",
+      "Thể loại",
+      "Nguồn gốc / Tên gốc",
       "Lời bài hát đầy đủ",
       "Cập nhật"
     ];
-    const rows = data.map((s) =>
-      [s.stt, s.ten_bai_hat, s.ca_si, s.loi_bai_hat, s.updated_at].map(csvEscape).join(",")
+    const rows = list.map((s) =>
+      [
+        s.stt,
+        s.id,
+        s.ten_bai_hat,
+        s.ca_si,
+        catLabel(s.phan_loai),
+        s.the_loai,
+        s.ten_goc,
+        s.loi_bai_hat,
+        s.updated_at
+      ]
+        .map(csvEscape)
+        .join(",")
     );
-    // Thêm UTF-8 BOM để Microsoft Excel đọc đúng tiếng Việt có dấu
-    const csv = "\uFEFF" + [header.map(csvEscape).join(","), ...rows].join("\r\n");
-    const stamp = new Date().toISOString().slice(0, 10);
-    downloadBlob(csv, `kho-bai-hat-karaoke-${stamp}.csv`, "text/csv;charset=utf-8");
-    showToast(`Đã xuất ${data.length} bài hát ra tệp CSV.`);
+    const name =
+      activeCat === "vn"
+        ? "nhac-viet.csv"
+        : activeCat === "foreign_vn"
+        ? "nhac-ngoai-loi-viet.csv"
+        : "kho-bai-hat-karaoke-all.csv";
+    downloadBlob("\uFEFF" + [header.map(csvEscape).join(","), ...rows].join("\r\n"), name, "text/csv;charset=utf-8");
+    showToast(`Đã xuất ${list.length} bài ra ${name}.`);
   }
 
-  function parseCsv(text) {
+  function parseCsv(text, filename) {
     const clean = text.replace(/^\uFEFF/, "");
     const rows = [];
     let row = [];
     let field = "";
     let inQuotes = false;
-
     for (let i = 0; i < clean.length; i++) {
       const ch = clean[i];
       if (inQuotes) {
-        if (ch === '"' && clean[i + 1] === '"') {
-          field += '"';
-          i++;
-        } else if (ch === '"') {
-          inQuotes = false;
-        } else {
-          field += ch;
-        }
+        if (ch === '"' && clean[i + 1] === '"') { field += '"'; i++; }
+        else if (ch === '"') inQuotes = false;
+        else field += ch;
       } else {
-        if (ch === '"') {
-          inQuotes = true;
-        } else if (ch === ",") {
-          row.push(field);
-          field = "";
-        } else if (ch === "\n") {
-          row.push(field);
-          rows.push(row);
-          row = [];
-          field = "";
-        } else if (ch !== "\r") {
-          field += ch;
-        }
+        if (ch === '"') inQuotes = true;
+        else if (ch === ",") { row.push(field); field = ""; }
+        else if (ch === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
+        else if (ch !== "\r") field += ch;
       }
     }
-    if (field.length > 0 || row.length > 0) {
-      row.push(field);
-      rows.push(row);
-    }
+    if (field.length > 0 || row.length > 0) { row.push(field); rows.push(row); }
     if (rows.length < 2) return [];
-
     const headers = rows[0].map((h) => h.trim());
     return rows
       .slice(1)
       .filter((r) => r.some((cell) => String(cell).trim().length > 0))
       .map((r, idx) => {
         const obj = {};
-        headers.forEach((h, i) => {
-          obj[h] = r[i] ?? "";
-        });
-        return normalizeSongRecord(obj, idx + 1);
+        headers.forEach((h, i) => { obj[h] = r[i] ?? ""; });
+        return normalizeSongRecord(obj, idx + 1, filename);
       });
   }
 
@@ -514,31 +666,24 @@
         const text = String(reader.result || "");
         let imported = [];
         if (file.name.toLowerCase().endsWith(".csv") || file.type === "text/csv") {
-          imported = parseCsv(text);
+          imported = parseCsv(text, file.name);
         } else {
           const parsed = JSON.parse(text);
           const list = Array.isArray(parsed) ? parsed : parsed.songs;
           if (!Array.isArray(list)) {
-            throw new Error("Tệp JSON phải là mảng bài hát hoặc đối tượng có khóa 'songs'.");
+            throw new Error("Tệp JSON phải là mảng bài hát hoặc có khóa 'songs'.");
           }
-          imported = list.map((item, i) => normalizeSongRecord(item, i + 1));
+          imported = list.map((item, i) => normalizeSongRecord(item, i + 1, file.name));
         }
-
         imported = imported.filter((s) => s.ten_bai_hat && s.ca_si);
         if (imported.length === 0) {
-          showToast("Không tìm thấy bài hát hợp lệ (cần có Tên bài hát & Ca sĩ).");
+          showToast("Không tìm thấy bài hát hợp lệ (cần Tên bài hát & Ca sĩ).");
           return;
         }
-
-        const existingKeys = new Set(songs.map((s) => makeDupKey(s.ten_bai_hat, s.ca_si)));
-        const duplicateCount = imported.filter((s) =>
-          existingKeys.has(makeDupKey(s.ten_bai_hat, s.ca_si))
-        ).length;
-
+        const existingKeys = new Set(songs.map((s) => makeDupKey(s.ten_bai_hat, s.phan_loai)));
+        const dupCount = imported.filter((s) => existingKeys.has(makeDupKey(s.ten_bai_hat, s.phan_loai))).length;
         pendingImport = imported;
-        els.importSummary.textContent = `Đọc được ${imported.length} bài hát hợp lệ từ "${file.name}" (${
-          imported.length - duplicateCount
-        } bài mới, ${duplicateCount} bài trùng tên + ca sĩ).`;
+        els.importSummary.textContent = `Đọc được ${imported.length} bài hát từ "${file.name}" (${imported.length - dupCount} bài mới, ${dupCount} bài trùng tên trong cùng phân loại).`;
         openModal("importModal");
       } catch (err) {
         showToast("Lỗi đọc tệp nhập: " + err.message);
@@ -554,84 +699,105 @@
     const mode = document.querySelector('input[name="importMode"]:checked')?.value || "merge";
 
     if (mode === "replace") {
-      songs = pendingImport.map((s, idx) => ({
-        ...s,
-        id: s.id || generateId(),
-        stt: s.stt || idx + 1
-      }));
-      selectedArtist = "";
+      songs = pendingImport.map((s) => ({ ...s, updated_at: s.updated_at || new Date().toISOString() }));
+    } else if (mode === "replace_cat") {
+      const catsInFile = new Set(pendingImport.map((s) => s.phan_loai));
+      songs = [
+        ...songs.filter((s) => !catsInFile.has(s.phan_loai)),
+        ...pendingImport
+      ];
     } else {
-      const byKey = new Map(songs.map((s) => [makeDupKey(s.ten_bai_hat, s.ca_si), s]));
-      let nextStt = getNextStt();
+      const byKey = new Map(songs.map((s) => [makeDupKey(s.ten_bai_hat, s.phan_loai), s]));
       for (const item of pendingImport) {
-        const key = makeDupKey(item.ten_bai_hat, item.ca_si);
+        const key = makeDupKey(item.ten_bai_hat, item.phan_loai);
         if (byKey.has(key)) {
-          const existing = byKey.get(key);
-          if (item.loi_bai_hat.trim()) {
-            existing.loi_bai_hat = item.loi_bai_hat;
-          }
-          existing.updated_at = new Date().toISOString();
+          const cur = byKey.get(key);
+          if (item.ca_si) cur.ca_si = item.ca_si;
+          if (item.the_loai) cur.the_loai = item.the_loai;
+          if (item.ten_goc) cur.ten_goc = item.ten_goc;
+          if (item.loi_bai_hat.trim()) cur.loi_bai_hat = item.loi_bai_hat;
+          cur.updated_at = new Date().toISOString();
         } else {
-          const sttExists = songs.some((s) => s.stt === item.stt);
+          const nextStt = getNextSttForCat(item.phan_loai);
+          const prefix = item.phan_loai === "foreign_vn" ? "fn" : "vn";
           const created = {
             ...item,
-            id: generateId(),
-            stt: sttExists ? nextStt++ : item.stt,
+            stt: nextStt,
+            id: `${prefix}-${String(nextStt).padStart(4, "0")}`,
             updated_at: item.updated_at || new Date().toISOString()
           };
           songs.push(created);
           byKey.set(key, created);
-          if (created.stt >= nextStt) nextStt = created.stt + 1;
         }
       }
     }
 
     pendingImport = null;
+    currentPage = 1;
     closeModal("importModal");
-    saveSongs("Đã nhập & lưu dữ liệu");
+    saveSongs("Đã nhập & cập nhật kho");
     render();
-    showToast("Cập nhật kho bài hát thành công!");
+    showToast("Đã cập nhật kho bài hát thành công!");
   }
 
-  // Event bindings
+  // Events
+  document.querySelectorAll(".tab[data-cat]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab[data-cat]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCat = btn.dataset.cat;
+      selectedArtist = "";
+      currentPage = 1;
+      render();
+    });
+  });
+
   els.btnAdd.addEventListener("click", openAddModal);
-  els.btnExportJson.addEventListener("click", exportJson);
+  els.btnExportVn.addEventListener("click", () => exportCategoryJson("vn", "nhac-viet.json"));
+  els.btnExportFn.addEventListener("click", () => exportCategoryJson("foreign_vn", "nhac-ngoai-loi-viet.json"));
   els.btnExportCsv.addEventListener("click", exportCsv);
+  els.btnExportVkara.addEventListener("click", exportVkaraJson);
   els.fileImport.addEventListener("change", (e) => handleImportFile(e.target.files?.[0]));
   els.btnConfirmImport.addEventListener("click", applyImport);
 
   els.btnResetDemo.addEventListener("click", () => {
-    if (!confirm("Khôi phục lại 3 bài hát mẫu? Danh sách hiện tại trên trình duyệt sẽ bị thay thế.")) {
+    if (!confirm("Khôi phục lại danh mục gốc từ data/nhac-viet.json & data/nhac-ngoai-loi-viet.json? Các chỉnh sửa chỉ lưu trên trình duyệt sẽ bị ghi đè.")) {
       return;
     }
     localStorage.removeItem(STORAGE_KEY);
     selectedArtist = "";
-    songs = loadSongs();
-    saveSongs("Đã khôi phục mẫu");
+    currentPage = 1;
+    songs = loadDefaultSeed();
+    saveSongs("Đã khôi phục danh mục gốc");
     render();
-    showToast("Đã khôi phục dữ liệu mẫu.");
+    showToast(`Đã khôi phục ${songs.length} bài hát gốc.`);
   });
 
-  els.searchInput.addEventListener("input", renderTable);
-  els.filterLyrics.addEventListener("change", renderTable);
-  els.sortBy.addEventListener("change", renderTable);
+  els.searchInput.addEventListener("input", () => { currentPage = 1; renderTable(); });
+  els.filterGenre.addEventListener("change", () => { currentPage = 1; renderTable(); });
+  els.filterLyrics.addEventListener("change", () => { currentPage = 1; renderTable(); });
+  els.sortBy.addEventListener("change", () => { currentPage = 1; renderTable(); });
 
-  els.statMissingLyrics.closest(".stat-card").classList.add("clickable");
-  els.statMissingLyrics.closest(".stat-card").addEventListener("click", () => {
+  els.btnPrevPage.addEventListener("click", () => { currentPage--; renderTable(); });
+  els.btnNextPage.addEventListener("click", () => { currentPage++; renderTable(); });
+
+  els.cardMissing.addEventListener("click", () => {
     els.filterLyrics.value = els.filterLyrics.value === "missing" ? "all" : "missing";
+    currentPage = 1;
     renderTable();
   });
 
   els.topArtists.addEventListener("click", (e) => {
     const chip = e.target.closest("[data-artist]");
     if (!chip) return;
-    const artist = chip.dataset.artist;
-    selectedArtist = selectedArtist === artist ? "" : artist;
+    selectedArtist = selectedArtist === chip.dataset.artist ? "" : chip.dataset.artist;
+    currentPage = 1;
     render();
   });
 
   els.btnClearArtist.addEventListener("click", () => {
     selectedArtist = "";
+    currentPage = 1;
     render();
   });
 
@@ -642,26 +808,35 @@
     if (action === "view") openViewModal(id);
     if (action === "edit") openEditModal(id);
     if (action === "delete") {
-      const target = songs.find((s) => s.id === id);
-      if (!target) return;
-      if (!confirm(`Xoá bài "${target.ten_bai_hat}" - ${target.ca_si} (STT #${target.stt})?`)) return;
+      const t = songs.find((s) => s.id === id);
+      if (!t) return;
+      if (!confirm(`Xoá bài "${t.ten_bai_hat}" - ${t.ca_si} (${t.id})?`)) return;
       songs = songs.filter((s) => s.id !== id);
       saveSongs("Đã xoá bài hát");
       render();
-      showToast(`Đã xoá "${target.ten_bai_hat}".`);
+      showToast(`Đã xoá "${t.ten_bai_hat}".`);
     }
   });
 
+  els.fieldCategory.addEventListener("change", () => {
+    toggleOriginalField();
+    if (!els.fieldId.value) {
+      els.fieldStt.value = getNextSttForCat(els.fieldCategory.value);
+    }
+    checkDuplicateWarning();
+  });
   els.fieldLyrics.addEventListener("input", updateLyricsCounter);
   els.fieldTitle.addEventListener("input", checkDuplicateWarning);
-  els.fieldArtist.addEventListener("input", checkDuplicateWarning);
 
   els.songForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const id = els.fieldId.value;
-    const stt = Math.max(1, Math.floor(Number(els.fieldStt.value) || getNextStt()));
+    const cat = els.fieldCategory.value === "foreign_vn" ? "foreign_vn" : "vn";
+    const stt = Math.max(1, Math.floor(Number(els.fieldStt.value) || getNextSttForCat(cat)));
     const title = els.fieldTitle.value.trim();
     const artist = els.fieldArtist.value.trim();
+    const genre = els.fieldGenre.value.trim();
+    const origin = cat === "foreign_vn" ? els.fieldOriginalTitle.value.trim() : "";
     const lyrics = els.fieldLyrics.value.replace(/\r\n/g, "\n").trim();
 
     if (!title || !artist) {
@@ -673,22 +848,32 @@
       const target = songs.find((s) => s.id === id);
       if (target) {
         target.stt = stt;
+        target.phan_loai = cat;
         target.ten_bai_hat = title;
         target.ca_si = artist;
+        target.the_loai = genre;
+        target.ten_goc = origin;
         target.loi_bai_hat = lyrics;
         target.updated_at = new Date().toISOString();
       }
       showToast(`Đã cập nhật "${title}".`);
     } else {
+      const prefix = cat === "foreign_vn" ? "fn" : "vn";
+      const newId = songs.some((s) => s.id === `${prefix}-${String(stt).padStart(4, "0")}`)
+        ? generateUid(prefix)
+        : `${prefix}-${String(stt).padStart(4, "0")}`;
       songs.push({
-        id: generateId(),
+        id: newId,
         stt,
         ten_bai_hat: title,
         ca_si: artist,
+        phan_loai: cat,
+        the_loai: genre,
+        ten_goc: origin,
         loi_bai_hat: lyrics,
         updated_at: new Date().toISOString()
       });
-      showToast(`Đã thêm "${title}" (STT #${stt}).`);
+      showToast(`Đã thêm "${title}" (${catLabel(cat)} #${stt}).`);
     }
 
     closeModal("editModal");
@@ -703,7 +888,7 @@
       await navigator.clipboard.writeText(song.loi_bai_hat);
       showToast("Đã sao chép lời bài hát.");
     } catch {
-      showToast("Không thể sao chép tự động, bạn hãy bôi đen và nhấn Ctrl+C.");
+      showToast("Không sao chép tự động được, hãy bôi đen và nhấn Ctrl+C.");
     }
   });
 
