@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kho bài hát karaoke</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-title">
+        <div class="logo-badge" aria-hidden="true">♪</div>
+        <div>
+          <h1>Kho bài hát karaoke</h1>
+          <p class="subtitle">Quản lý, thống kê và cập nhật danh sách bài hát cho ứng dụng tìm tên bài hát</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btnAdd" class="btn btn-primary">+ Thêm bài hát</button>
+        <label class="btn btn-secondary file-btn" title="Nhập dữ liệu từ tệp JSON hoặc CSV">
+          ↑ Nhập JSON / CSV
+          <input id="fileImport" type="file" accept=".json,.csv,application/json,text/csv" hidden />
+        </label>
+        <button id="btnExportJson" class="btn btn-secondary" title="Xuất tệp JSON chuẩn cho ứng dụng tìm bài hát">
+          ↓ Xuất JSON
+        </button>
+        <button id="btnExportCsv" class="btn btn-secondary" title="Xuất tệp CSV mở được bằng Excel (UTF-8)">
+          ↓ Xuất CSV
+        </button>
+      </div>
+    </header>
+
+    <section class="stats-grid" aria-label="Thống kê kho bài hát">
+      <article class="stat-card">
+        <span class="stat-label">Tổng số bài hát</span>
+        <strong id="statTotal" class="stat-value">0</strong>
+        <span class="stat-hint">Đang lưu trong kho</span>
+      </article>
+
+      <article class="stat-card">
+        <span class="stat-label">Số ca sĩ khác nhau</span>
+        <strong id="statArtists" class="stat-value">0</strong>
+        <span id="statTopArtistHint" class="stat-hint">Chưa có dữ liệu</span>
+      </article>
+
+      <article class="stat-card">
+        <span class="stat-label">Đã có lời đầy đủ</span>
+        <strong id="statWithLyrics" class="stat-value accent-green">0</strong>
+        <div class="progress-wrap">
+          <div id="lyricsProgress" class="progress-bar" style="width: 0%"></div>
+        </div>
+        <span id="statLyricsPercent" class="stat-hint">0% hoàn thiện</span>
+      </article>
+
+      <article class="stat-card">
+        <span class="stat-label">Chưa có / thiếu lời</span>
+        <strong id="statMissingLyrics" class="stat-value accent-amber">0</strong>
+        <span class="stat-hint">Bấm để lọc nhanh các bài cần bổ sung</span>
+      </article>
+    </section>
+
+    <section class="insights-card" aria-label="Thống kê theo ca sĩ">
+      <div class="section-head">
+        <h2>Top ca sĩ được ưa chuộng nhất</h2>
+        <button id="btnClearArtist" class="btn-link" hidden>Bỏ lọc ca sĩ</button>
+      </div>
+      <div id="topArtists" class="artist-chips"></div>
+    </section>
+
+    <section class="toolbar" aria-label="Tìm kiếm và bộ lọc">
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Tìm theo tên bài hát, ca sĩ hoặc 1 câu trong lời (gõ không dấu vẫn tìm được)...  [/]"
+          autocomplete="off"
+        />
+      </div>
+
+      <select id="filterLyrics" class="select" aria-label="Lọc theo trạng thái lời">
+        <option value="all">Tất cả lời bài hát</option>
+        <option value="has">Đã có lời</option>
+        <option value="missing">Chưa có / thiếu lời</option>
+      </select>
+
+      <select id="sortBy" class="select" aria-label="Sắp xếp">
+        <option value="stt_asc">Sắp xếp: STT tăng dần</option>
+        <option value="stt_desc">Sắp xếp: STT giảm dần</option>
+        <option value="title_asc">Sắp xếp: Tên bài hát (A → Z)</option>
+        <option value="artist_asc">Sắp xếp: Ca sĩ (A → Z)</option>
+        <option value="updated_desc">Sắp xếp: Mới cập nhật</option>
+      </select>
+
+      <button id="btnResetDemo" class="btn btn-ghost" title="Khôi phục dữ liệu mẫu ban đầu">
+        Khôi phục mẫu
+      </button>
+    </section>
+
+    <main class="table-card">
+      <div class="table-meta">
+        <span id="resultCount">Hiển thị 0 bài hát</span>
+        <span id="saveStatus" class="save-status">Đã tự động lưu cục bộ</span>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-stt">STT</th>
+              <th class="col-title">Tên bài hát</th>
+              <th class="col-artist">Ca sĩ được ưa chuộng nhất</th>
+              <th class="col-lyrics">Lời bài hát đầy đủ</th>
+              <th class="col-actions">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="songTableBody"></tbody>
+        </table>
+      </div>
+
+      <div id="emptyState" class="empty-state" hidden>
+        <p class="empty-title">Không tìm thấy bài hát phù hợp</p>
+        <p class="empty-sub">Thử đổi từ khóa tìm kiếm, bỏ bộ lọc hoặc thêm bài hát mới.</p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>Dữ liệu được lưu tự động trên trình duyệt (<code>localStorage</code>). Hãy thường xuyên <strong>Xuất JSON</strong> để đồng bộ với ứng dụng tìm tên bài hát của bạn.</span>
+    </footer>
+  </div>
+
+  <!-- Modal Thêm / Sửa bài hát -->
+  <div id="editModal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+      <div class="modal-head">
+        <h2 id="editModalTitle">Thêm bài hát mới</h2>
+        <button class="icon-btn" data-close="editModal" aria-label="Đóng">✕</button>
+      </div>
+      <form id="songForm" class="form">
+        <input id="fieldId" type="hidden" />
+
+        <div class="form-row">
+          <div class="form-group col-small">
+            <label for="fieldStt">1. Số thứ tự <span class="req">*</span></label>
+            <input id="fieldStt" type="number" min="1" step="1" required />
+          </div>
+          <div class="form-group col-grow">
+            <label for="fieldTitle">2. Tên bài hát <span class="req">*</span></label>
+            <input id="fieldTitle" type="text" placeholder="Ví dụ: Bài ca mẫu" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="fieldArtist">3. Tên ca sĩ hát bài này được ưa chuộng nhất <span class="req">*</span></label>
+          <input id="fieldArtist" type="text" list="artistSuggestions" placeholder="Ví dụ: Ca sĩ mẫu" required />
+          <datalist id="artistSuggestions"></datalist>
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="fieldLyrics">4. Lời bài hát đầy đủ</label>
+            <span id="lyricsCounter" class="counter">0 dòng · 0 từ</span>
+          </div>
+          <textarea
+            id="fieldLyrics"
+            rows="12"
+            placeholder="Dán toàn bộ lời bài hát đầy đủ tại đây (có thể phân đoạn bằng dòng trống)..."
+          ></textarea>
+        </div>
+
+        <div id="dupWarning" class="warning-box" hidden></div>
+
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost" data-close="editModal">Huỷ</button>
+          <button type="submit" class="btn btn-primary">Lưu bài hát</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Xem lời bài hát đầy đủ -->
+  <div id="viewModal" class="modal-backdrop" hidden>
+    <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="viewModalTitle">
+      <div class="modal-head">
+        <div>
+          <span id="viewStt" class="badge">STT #1</span>
+          <h2 id="viewModalTitle">Tên bài hát</h2>
+          <p id="viewArtist" class="modal-sub">Ca sĩ</p>
+        </div>
+        <button class="icon-btn" data-close="viewModal" aria-label="Đóng">✕</button>
+      </div>
+      <div class="lyrics-reader">
+        <pre id="viewLyrics"></pre>
+      </div>
+      <div class="modal-foot">
+        <span id="viewMeta" class="counter"></span>
+        <div class="foot-actions">
+          <button id="btnCopyLyrics" type="button" class="btn btn-secondary">Sao chép lời</button>
+          <button id="btnEditFromView" type="button" class="btn btn-primary">Sửa bài này</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Xác nhận nhập tệp -->
+  <div id="importModal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
+      <div class="modal-head">
+        <h2 id="importModalTitle">Nhập dữ liệu bài hát</h2>
+        <button class="icon-btn" data-close="importModal" aria-label="Đóng">✕</button>
+      </div>
+      <div class="form">
+        <p id="importSummary" class="import-summary"></p>
+        <div class="radio-group">
+          <label class="radio-option">
+            <input type="radio" name="importMode" value="merge" checked />
+            <div>
+              <strong>Gộp thêm & cập nhật</strong>
+              <span>Giữ bài hiện có, thêm bài mới và cập nhật bài trùng tên + ca sĩ.</span>
+            </div>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="importMode" value="replace" />
+            <div>
+              <strong>Thay thế toàn bộ kho hiện tại</strong>
+              <span>Xoá danh sách đang có và dùng nguyên danh sách từ tệp nhập.</span>
+            </div>
+          </label>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost" data-close="importModal">Huỷ</button>
+          <button id="btnConfirmImport" type="button" class="btn btn-primary">Xác nhận nhập</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./data/songs.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
