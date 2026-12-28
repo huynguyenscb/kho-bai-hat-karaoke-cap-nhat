@@ -36,12 +36,15 @@ Tổng cộng hiện có **725 bài hát phổ biến đã lọc trùng** (bao p
    - **`⇄ Xuất chuẩn vkara`** → xuất JSON đúng schema `SongSeedRecord` (`id`, `title`, `originalTitle`, `artists`, `category`, `lyricCues`, `updatedAt`) để nạp thẳng vào `vkara`.
 5. Mở rộng lên **vài ngàn bài**: chuẩn bị file CSV/JSON theo đúng cột trên (ví dụ danh sách Arirang/tủ nhạc bạn đang sở hữu) rồi bấm **`↑ Nhập JSON / CSV`** → chọn *Gộp thêm & cập nhật*.
 
+- **Tab `© Tác giả & Cập nhật`:** hiển thị bản quyền tác giả **Huy Nguyễn (Tháng 12/2026)** và nút **`↻ Cập nhật ứng dụng từ GitHub`** kết nối trực tiếp tới `version.json` + 2 tệp danh mục trên GitHub (yêu cầu kết nối Internet, giữ lại lời/bài riêng đã thêm trên máy).
+
 ## Cấu trúc thư mục
 ```text
 kho-bai-hat-karaoke/
 ├── index.html
 ├── styles.css
 ├── app.js
+├── version.json               # Thông tin phiên bản & URL cập nhật từ GitHub
 ├── data/
 │   ├── nhac-viet.json
 │   ├── nhac-viet.csv
