@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kho bài hát karaoke</title>
+  <title>Kho bài hát karaoke cập nhật</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -13,7 +13,7 @@
         <div class="logo-badge" aria-hidden="true">♪</div>
         <div>
           <h1>Kho bài hát karaoke</h1>
-          <p class="subtitle">Quản lý, thống kê và cập nhật danh sách bài hát cho ứng dụng tìm tên bài hát</p>
+          <p class="subtitle">Tách riêng <strong>Nhạc Việt</strong> &amp; <strong>Nhạc ngoại lời Việt</strong> — thống kê, tìm kiếm và đồng bộ trực tiếp với <code>vkara</code></p>
         </div>
       </div>
 
@@ -23,20 +23,38 @@
           ↑ Nhập JSON / CSV
           <input id="fileImport" type="file" accept=".json,.csv,application/json,text/csv" hidden />
         </label>
-        <button id="btnExportJson" class="btn btn-secondary" title="Xuất tệp JSON chuẩn cho ứng dụng tìm bài hát">
-          ↓ Xuất JSON
+        <button id="btnExportVn" class="btn btn-secondary" title="Xuất tệp data/nhac-viet.json">
+          ↓ Nhạc Việt (JSON)
         </button>
-        <button id="btnExportCsv" class="btn btn-secondary" title="Xuất tệp CSV mở được bằng Excel (UTF-8)">
+        <button id="btnExportFn" class="btn btn-secondary" title="Xuất tệp data/nhac-ngoai-loi-viet.json">
+          ↓ Nhạc ngoại (JSON)
+        </button>
+        <button id="btnExportCsv" class="btn btn-secondary" title="Xuất CSV mở bằng Excel (UTF-8 BOM) cho danh sách đang lọc">
           ↓ Xuất CSV
+        </button>
+        <button id="btnExportVkara" class="btn btn-accent" title="Xuất JSON theo đúng schema SongSeedRecord của ứng dụng vkara">
+          ⇄ Xuất chuẩn vkara
         </button>
       </div>
     </header>
+
+    <div class="tabs-bar" role="tablist" aria-label="Phân loại kho nhạc">
+      <button type="button" class="tab active" role="tab" data-cat="all">
+        Tất cả <span id="tabCountAll" class="tab-count">0</span>
+      </button>
+      <button type="button" class="tab" role="tab" data-cat="vn">
+        Nhạc Việt <span id="tabCountVn" class="tab-count">0</span>
+      </button>
+      <button type="button" class="tab" role="tab" data-cat="foreign_vn">
+        Nhạc ngoại lời Việt <span id="tabCountFn" class="tab-count">0</span>
+      </button>
+    </div>
 
     <section class="stats-grid" aria-label="Thống kê kho bài hát">
       <article class="stat-card">
         <span class="stat-label">Tổng số bài hát</span>
         <strong id="statTotal" class="stat-value">0</strong>
-        <span class="stat-hint">Đang lưu trong kho</span>
+        <span id="statSplitHint" class="stat-hint">0 Nhạc Việt · 0 Nhạc ngoại</span>
       </article>
 
       <article class="stat-card">
@@ -46,7 +64,7 @@
       </article>
 
       <article class="stat-card">
-        <span class="stat-label">Đã có lời đầy đủ</span>
+        <span class="stat-label">Đã có lời / câu gợi ý</span>
         <strong id="statWithLyrics" class="stat-value accent-green">0</strong>
         <div class="progress-wrap">
           <div id="lyricsProgress" class="progress-bar" style="width: 0%"></div>
@@ -54,16 +72,16 @@
         <span id="statLyricsPercent" class="stat-hint">0% hoàn thiện</span>
       </article>
 
-      <article class="stat-card">
-        <span class="stat-label">Chưa có / thiếu lời</span>
+      <article class="stat-card clickable" id="cardMissing">
+        <span class="stat-label">Cần bổ sung lời</span>
         <strong id="statMissingLyrics" class="stat-value accent-amber">0</strong>
-        <span class="stat-hint">Bấm để lọc nhanh các bài cần bổ sung</span>
+        <span class="stat-hint">Bấm để lọc nhanh các bài chưa có lời</span>
       </article>
     </section>
 
     <section class="insights-card" aria-label="Thống kê theo ca sĩ">
       <div class="section-head">
-        <h2>Top ca sĩ được ưa chuộng nhất</h2>
+        <h2>Top ca sĩ phổ biến trong danh mục đang chọn</h2>
         <button id="btnClearArtist" class="btn-link" hidden>Bỏ lọc ca sĩ</button>
       </div>
       <div id="topArtists" class="artist-chips"></div>
@@ -75,15 +93,19 @@
         <input
           id="searchInput"
           type="search"
-          placeholder="Tìm theo tên bài hát, ca sĩ hoặc 1 câu trong lời (gõ không dấu vẫn tìm được)...  [/]"
+          placeholder="Tìm theo tên bài, tên gốc, ca sĩ, thể loại hoặc lời bài hát (không dấu vẫn tìm được)...  [/]"
           autocomplete="off"
         />
       </div>
 
+      <select id="filterGenre" class="select" aria-label="Lọc theo thể loại">
+        <option value="all">Tất cả thể loại</option>
+      </select>
+
       <select id="filterLyrics" class="select" aria-label="Lọc theo trạng thái lời">
-        <option value="all">Tất cả lời bài hát</option>
-        <option value="has">Đã có lời</option>
-        <option value="missing">Chưa có / thiếu lời</option>
+        <option value="all">Tất cả lời</option>
+        <option value="has">Đã có lời / gợi ý</option>
+        <option value="missing">Chưa có lời</option>
       </select>
 
       <select id="sortBy" class="select" aria-label="Sắp xếp">
@@ -94,15 +116,15 @@
         <option value="updated_desc">Sắp xếp: Mới cập nhật</option>
       </select>
 
-      <button id="btnResetDemo" class="btn btn-ghost" title="Khôi phục dữ liệu mẫu ban đầu">
-        Khôi phục mẫu
+      <button id="btnResetDemo" class="btn btn-ghost" title="Khôi phục lại 2 tệp danh mục gốc data/nhac-viet.json & nhac-ngoai-loi-viet.json">
+        Khôi phục gốc
       </button>
     </section>
 
     <main class="table-card">
       <div class="table-meta">
         <span id="resultCount">Hiển thị 0 bài hát</span>
-        <span id="saveStatus" class="save-status">Đã tự động lưu cục bộ</span>
+        <span id="saveStatus" class="save-status">Đã nạp dữ liệu gốc từ thư mục data/</span>
       </div>
 
       <div class="table-scroll">
@@ -112,7 +134,7 @@
               <th class="col-stt">STT</th>
               <th class="col-title">Tên bài hát</th>
               <th class="col-artist">Ca sĩ được ưa chuộng nhất</th>
-              <th class="col-lyrics">Lời bài hát đầy đủ</th>
+              <th class="col-lyrics">Lời bài hát / Câu gợi ý</th>
               <th class="col-actions">Thao tác</th>
             </tr>
           </thead>
@@ -124,10 +146,18 @@
         <p class="empty-title">Không tìm thấy bài hát phù hợp</p>
         <p class="empty-sub">Thử đổi từ khóa tìm kiếm, bỏ bộ lọc hoặc thêm bài hát mới.</p>
       </div>
+
+      <div id="pagination" class="pagination" hidden>
+        <button id="btnPrevPage" type="button" class="btn btn-secondary btn-sm">← Trang trước</button>
+        <span id="pageInfo" class="counter">Trang 1 / 1</span>
+        <button id="btnNextPage" type="button" class="btn btn-secondary btn-sm">Trang sau →</button>
+      </div>
     </main>
 
     <footer class="footer">
-      <span>Dữ liệu được lưu tự động trên trình duyệt (<code>localStorage</code>). Hãy thường xuyên <strong>Xuất JSON</strong> để đồng bộ với ứng dụng tìm tên bài hát của bạn.</span>
+      <span>
+        Lưu ý bản quyền: repo công khai chỉ lưu <strong>metadata chuẩn</strong> (STT, tên bài, ca sĩ, phân loại, thể loại, nguồn gốc) — trường lời bài hát để trống để bạn tự nhập câu gợi ý hoặc nguồn lời có bản quyền và xuất sang <code>vkara</code>.
+      </span>
     </footer>
   </div>
 
@@ -147,26 +177,46 @@
             <input id="fieldStt" type="number" min="1" step="1" required />
           </div>
           <div class="form-group col-grow">
-            <label for="fieldTitle">2. Tên bài hát <span class="req">*</span></label>
-            <input id="fieldTitle" type="text" placeholder="Ví dụ: Bài ca mẫu" required />
+            <label for="fieldCategory">Phân loại tệp <span class="req">*</span></label>
+            <select id="fieldCategory" class="select full">
+              <option value="vn">Nhạc Việt (nhac-viet.json)</option>
+              <option value="foreign_vn">Nhạc ngoại lời Việt (nhac-ngoai-loi-viet.json)</option>
+            </select>
           </div>
         </div>
 
         <div class="form-group">
-          <label for="fieldArtist">3. Tên ca sĩ hát bài này được ưa chuộng nhất <span class="req">*</span></label>
-          <input id="fieldArtist" type="text" list="artistSuggestions" placeholder="Ví dụ: Ca sĩ mẫu" required />
-          <datalist id="artistSuggestions"></datalist>
+          <label for="fieldTitle">2. Tên bài hát <span class="req">*</span></label>
+          <input id="fieldTitle" type="text" placeholder="Ví dụ: Duyên Phận" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group col-grow">
+            <label for="fieldArtist">3. Tên ca sĩ được ưa chuộng nhất <span class="req">*</span></label>
+            <input id="fieldArtist" type="text" list="artistSuggestions" placeholder="Ví dụ: Như Quỳnh" required />
+            <datalist id="artistSuggestions"></datalist>
+          </div>
+          <div class="form-group col-grow">
+            <label for="fieldGenre">Thể loại</label>
+            <input id="fieldGenre" type="text" list="genreSuggestions" placeholder="Ví dụ: Bolero / Trữ tình" />
+            <datalist id="genreSuggestions"></datalist>
+          </div>
+        </div>
+
+        <div class="form-group" id="groupOriginalTitle">
+          <label for="fieldOriginalTitle">Nguồn gốc / Tên gốc (cho Nhạc ngoại lời Việt)</label>
+          <input id="fieldOriginalTitle" type="text" placeholder="Ví dụ: Nhạc Hoa lời Việt (Nguyệt Bán Tiểu Dạ Khúc)" />
         </div>
 
         <div class="form-group">
           <div class="label-row">
-            <label for="fieldLyrics">4. Lời bài hát đầy đủ</label>
+            <label for="fieldLyrics">4. Lời bài hát đầy đủ / câu gợi ý tìm kiếm</label>
             <span id="lyricsCounter" class="counter">0 dòng · 0 từ</span>
           </div>
           <textarea
             id="fieldLyrics"
-            rows="12"
-            placeholder="Dán toàn bộ lời bài hát đầy đủ tại đây (có thể phân đoạn bằng dòng trống)..."
+            rows="10"
+            placeholder="Dán lời bài hát đầy đủ (lưu cục bộ trên máy) hoặc mỗi dòng 1 câu gợi ý ngắn để xuất sang vkara..."
           ></textarea>
         </div>
 
@@ -180,14 +230,16 @@
     </div>
   </div>
 
-  <!-- Modal Xem lời bài hát đầy đủ -->
+  <!-- Modal Xem bài hát -->
   <div id="viewModal" class="modal-backdrop" hidden>
     <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="viewModalTitle">
       <div class="modal-head">
         <div>
           <span id="viewStt" class="badge">STT #1</span>
+          <span id="viewCatBadge" class="badge">Nhạc Việt</span>
           <h2 id="viewModalTitle">Tên bài hát</h2>
           <p id="viewArtist" class="modal-sub">Ca sĩ</p>
+          <p id="viewOrigin" class="modal-sub" hidden></p>
         </div>
         <button class="icon-btn" data-close="viewModal" aria-label="Đóng">✕</button>
       </div>
@@ -217,8 +269,15 @@
           <label class="radio-option">
             <input type="radio" name="importMode" value="merge" checked />
             <div>
-              <strong>Gộp thêm & cập nhật</strong>
-              <span>Giữ bài hiện có, thêm bài mới và cập nhật bài trùng tên + ca sĩ.</span>
+              <strong>Gộp thêm &amp; cập nhật</strong>
+              <span>Giữ các bài đang có, thêm bài mới và cập nhật bài trùng tên + phân loại.</span>
+            </div>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="importMode" value="replace_cat" />
+            <div>
+              <strong>Thay thế phân loại tương ứng</strong>
+              <span>Chỉ thay thế nhóm bài (Nhạc Việt hoặc Nhạc ngoại) có trong tệp vừa nhập.</span>
             </div>
           </label>
           <label class="radio-option">
