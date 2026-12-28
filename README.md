@@ -1,41 +1,53 @@
-# Kho bài hát karaoke
+# Kho bài hát karaoke cập nhật
 
-Ứng dụng web chạy trực tiếp trên trình duyệt (không cần cài Node.js hay server) để quản lý, thống kê và xuất dữ liệu danh sách bài hát karaoke cho ứng dụng tìm tên bài hát của bạn.
+Ứng dụng web offline (không cần cài server) để quản lý, thống kê, tìm kiếm và đồng bộ kho bài hát karaoke với ứng dụng **`vkara`** (`huynguyenscb/vkara`).
 
-## Cách mở sử dụng
-Mở trực tiếp tệp `index.html` bằng Chrome / Edge / Firefox.
+## Hai tệp danh mục chính (tách riêng)
+Tổng cộng hiện có **725 bài hát phổ biến đã lọc trùng** (bao phủ đầy đủ 50 bài hiện có trong `vkara`):
 
-## 4 trường dữ liệu chính
-Mỗi bài hát gồm đúng 4 thông tin theo yêu cầu (kèm `updated_at` để theo dõi thời gian cập nhật):
+| Tệp dữ liệu | Số bài | Nội dung |
+| --- | ---: | --- |
+| `data/nhac-viet.json` & `.csv` | **638** | Nhạc Việt (Bolero/Trữ tình, Nhạc Trịnh, Tiền chiến, Quê hương/Dân ca, Làn Sóng Xanh 9x–2000s, Nhạc trẻ 2010–2025, Indie/Acoustic, Rap/R&B, Rock, Nhạc Xuân/Tết, Cách mạng, Nhạc phim...) |
+| `data/nhac-ngoai-loi-viet.json` & `.csv` | **87** | Nhạc ngoại lời Việt (Nhạc Hoa, Nhạc Pháp, Nhạc Nga, Nhạc Anh, Nhạc Hàn, Nhạc Nhật, Nhạc Latin lời Việt kèm cột `ten_goc` nguồn gốc) |
 
-| Khóa JSON | Cột CSV | Ý nghĩa |
+> **Lưu ý bản quyền:** Repo này ở chế độ công khai và tuân theo đúng quy tắc của `vkara` (*không lưu toàn văn lời bài hát có bản quyền*). Trường `loi_bai_hat` được để trống sẵn để bạn tự bổ sung **câu gợi ý tìm kiếm ngắn (`lyricCues`)** hoặc nhập nguồn lời hợp lệ cục bộ của riêng bạn.
+
+## Cấu trúc mỗi bản ghi
+| Trường JSON | Cột CSV | Ý nghĩa |
 | --- | --- | --- |
-| `stt` | `STT` | Số thứ tự bài hát |
+| `stt` | `STT` | Số thứ tự trong từng tệp |
+| `id` | `ID` | Mã duy nhất (`vn-0001`, `fn-0001`...) |
 | `ten_bai_hat` | `Tên bài hát` | Tên bài hát |
 | `ca_si` | `Ca sĩ được ưa chuộng nhất` | Tên ca sĩ hát bài này được ưa chuộng nhất |
-| `loi_bai_hat` | `Lời bài hát đầy đủ` | Toàn bộ lời bài hát |
-| `updated_at` | `Cập nhật` | Dấu thời gian ISO-8601 lần chỉnh sửa gần nhất |
+| `phan_loai` | `Phân loại` | `vn` (Nhạc Việt) hoặc `foreign_vn` (Nhạc ngoại lời Việt) |
+| `the_loai` | `Thể loại` | Thể loại / nguồn nhạc |
+| `ten_goc` | `Nguồn gốc / Tên gốc` | Ghi chú nguồn gốc (cho nhạc ngoại lời Việt) |
+| `loi_bai_hat` | `Lời bài hát đầy đủ` | Lời bài hát hoặc các dòng câu gợi ý tìm kiếm |
+| `updated_at` | `Cập nhật` | Dấu thời gian ISO-8601 |
 
-## Tính năng chính
-- **Thống kê trực quan:** tổng số bài, số ca sĩ duy nhất, tiến độ hoàn thiện lời bài hát (`Đã có lời` / `Chưa có / thiếu lời`) và **Top ca sĩ** (bấm để lọc nhanh).
-- **Tìm kiếm thông minh (giống app tìm bài hát):** tìm theo STT, tên bài hát, ca sĩ hoặc **1 câu trong lời bài hát**, hỗ trợ **tiếng Việt không dấu**. Nhấn phím `/` để nhảy nhanh vào ô tìm kiếm.
-- **Thêm / Sửa / Xem toàn bộ lời / Xoá** bài hát, tự đếm số dòng/số từ và **cảnh báo trùng lặp** (tên bài + ca sĩ).
-- **Xuất / Nhập dữ liệu hàng loạt:**
-  - **Xuất JSON** để nạp thẳng vào ứng dụng tìm tên bài hát (xem mẫu cấu trúc tại `songs.sample.json`).
-  - **Xuất CSV (UTF-8 BOM)** mở bằng Microsoft Excel không bị lỗi font tiếng Việt.
-  - **Nhập JSON / CSV** hỗ trợ 2 chế độ: *Gộp thêm & cập nhật* hoặc *Thay thế toàn bộ*.
+## Cách sử dụng
+1. Mở trực tiếp `index.html` bằng trình duyệt Chrome / Edge / Firefox.
+2. Dùng 3 tab **`Tất cả`**, **`Nhạc Việt`**, **`Nhạc ngoại lời Việt`** để quản lý và lọc theo thể loại / ca sĩ / trạng thái lời.
+3. Tìm kiếm tiếng Việt **không dấu** theo STT, ID, tên bài, tên gốc, ca sĩ, thể loại hoặc lời (nhấn `/` để focus nhanh).
+4. Xuất dữ liệu trực tiếp:
+   - **`↓ Nhạc Việt (JSON)`** → `nhac-viet.json`
+   - **`↓ Nhạc ngoại (JSON)`** → `nhac-ngoai-loi-viet.json`
+   - **`↓ Xuất CSV`** → mở bằng Excel không lỗi font tiếng Việt (UTF-8 BOM)
+   - **`⇄ Xuất chuẩn vkara`** → xuất JSON đúng schema `SongSeedRecord` (`id`, `title`, `originalTitle`, `artists`, `category`, `lyricCues`, `updatedAt`) để nạp thẳng vào `vkara`.
+5. Mở rộng lên **vài ngàn bài**: chuẩn bị file CSV/JSON theo đúng cột trên (ví dụ danh sách Arirang/tủ nhạc bạn đang sở hữu) rồi bấm **`↑ Nhập JSON / CSV`** → chọn *Gộp thêm & cập nhật*.
 
 ## Cấu trúc thư mục
 ```text
 kho-bai-hat-karaoke/
-├── index.html          # Giao diện chính
-├── styles.css          # Giao diện nền tối & responsive
-├── app.js              # Xử lý thống kê, tìm kiếm, CRUD, Nhập/Xuất
+├── index.html
+├── styles.css
+├── app.js
 ├── data/
-│   └── songs.js        # Dữ liệu mẫu khởi tạo (chạy được khi mở file://)
-├── songs.sample.json   # Mẫu schema JSON để đồng bộ với app tìm bài hát
-└── README.md           # Hướng dẫn sử dụng
+│   ├── nhac-viet.json
+│   ├── nhac-viet.csv
+│   ├── nhac-ngoai-loi-viet.json
+│   ├── nhac-ngoai-loi-viet.csv
+│   └── songs.js               # Nạp sẵn cho file:// không cần server
+├── songs.sample.json
+└── README.md
 ```
-
-## Lưu ý
-Dữ liệu chỉnh sửa được tự động lưu trong `localStorage` của trình duyệt. Hãy định kỳ bấm **Xuất JSON** để sao lưu và đồng bộ vào ứng dụng tìm tên bài hát của bạn.
