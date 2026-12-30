@@ -3,9 +3,9 @@
   "author": "Huy Nguyễn",
   "created_date": "Tháng 12/2026",
   "version": "1.1.0",
-  "catalog_version": "2026.12.30-2",
-  "updated_at": "2026-12-30T11:40:00+07:00",
-  "release_notes": "Bổ sung từ khóa lời bài hát chuẩn tìm Offline cho 135 bài hát (giữ nguyên 62 bài lời gốc xác minh), tổng 197/798 bài có lời tra cứu Offline.",
+  "catalog_version": "2026.12.30-3",
+  "updated_at": "2026-12-30T12:48:59+07:00",
+  "release_notes": "Tự động đồng bộ kho bài hát (712 bài Nhạc Việt & 87 bài Nhạc ngoại lời Việt) — mới thêm: Người Đi Ngang Đời Tôi.",
   "github_repo": "https://github.com/huynguyenscb/kho-bai-hat-karaoke-cap-nhat",
   "releases_url": "https://github.com/huynguyenscb/kho-bai-hat-karaoke-cap-nhat/releases",
   "data_urls": {
