@@ -3,9 +3,9 @@
   "author": "Huy Nguyễn",
   "created_date": "Tháng 12/2026",
   "version": "1.1.0",
-  "catalog_version": "2026.12.31-1",
-  "updated_at": "2026-12-31T13:09:36+07:00",
-  "release_notes": "Tự động đồng bộ kho bài hát (717 bài Nhạc Việt & 87 bài Nhạc ngoại lời Việt) — mới thêm: Bức Tranh Từ Nước Mắt.",
+  "catalog_version": "2026.12.31-2",
+  "updated_at": "2026-12-31T18:25:32+07:00",
+  "release_notes": "Tự động đồng bộ kho bài hát (718 bài Nhạc Việt & 87 bài Nhạc ngoại lời Việt) — mới thêm: Nhà Tôi Có Treo Một Lá Cờ.",
   "github_repo": "https://github.com/huynguyenscb/kho-bai-hat-karaoke-cap-nhat",
   "releases_url": "https://github.com/huynguyenscb/kho-bai-hat-karaoke-cap-nhat/releases",
   "data_urls": {
